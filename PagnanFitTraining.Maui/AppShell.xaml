@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="PagnanFitTraining.Maui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:PagnanFitTraining.Maui"
+    xmlns:views="clr-namespace:PagnanFitTraining.Maui.Views"
+    Title="Pagnan Fit Training">
+    <ShellContent
+        Title="Perfil"
+        ContentTemplate="{DataTemplate views:PerfilPage}"
+        Route="PerfilPage"
+        FlyoutItemIsVisible="False" />
+    <ShellContent
+        Title="Início"
+        ContentTemplate="{DataTemplate views:HomePage}"
+        Route="MainPage"
+        FlyoutItemIsVisible="False" />
+    <ShellContent
+        Title="⚙️  Configurações"
+        ContentTemplate="{DataTemplate views:ConfiguracoesPage}"
+        Route="ConfiguracoesPage"
+        FlyoutItemIsVisible="False" />
+    <ShellContent
+        Title="⏲️  Cronômetro"
+        ContentTemplate="{DataTemplate views:CronometroPage}"
+        Route="CronometroPage"
+        FlyoutItemIsVisible="False" />
+
+    <MenuItem Text="🏠  Início"
+              Clicked="OnInicioClicked" />
+    <MenuItem Text="⚙️  Configurações"
+              Clicked="OnConfiguracoesClicked" />
+    <MenuItem Text="⏲️  Cronômetro"
+              Clicked="OnCronometroClicked" />
+    <MenuItem Text="🔀  Trocar de perfil"
+              Clicked="OnTrocarPerfilClicked" />
+</Shell>

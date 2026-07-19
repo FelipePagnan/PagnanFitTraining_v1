@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:system="clr-namespace:System;assembly=mscorlib"
+               x:TypeArguments="system:Boolean"
+               x:Class="PagnanFitTraining.Maui.Popups.ConfirmPopup"
+               BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+
+    <VerticalStackLayout Padding="24" Spacing="12" WidthRequest="300">
+
+        <Label x:Name="LabelTitulo"
+               FontSize="18"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center" />
+
+        <Label x:Name="LabelMensagem"
+               TextColor="Gray"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center" />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,0">
+
+            <Button x:Name="BotaoConfirmar"
+                    Grid.Column="0"
+                    Text="Confirmar"
+                    Clicked="OnConfirmarClicked" />
+
+            <Button x:Name="BotaoCancelar"
+                    Grid.Column="1"
+                    Text="Cancelar"
+                    BackgroundColor="Transparent"
+                    Clicked="OnCancelarClicked" />
+
+        </Grid>
+
+    </VerticalStackLayout>
+
+</toolkit:Popup>

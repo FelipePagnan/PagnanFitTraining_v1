@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
+             x:Class="PagnanFitTraining.Maui.Views.PerfilPage"
+             x:Name="PageRoot"
+             x:DataType="vm:PerfilViewModel"
+             Title="Perfis"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled">
+
+    <Grid Padding="24" RowDefinitions="*,Auto,*">
+
+        <!-- ===================== LISTA DE PERFIS ===================== -->
+        <VerticalStackLayout Grid.Row="1"
+                              Spacing="16"
+                              VerticalOptions="Center"
+                              IsVisible="{Binding ExibindoLista}">
+
+            <Label Text="💪 Pagnan Fit Training"
+                   FontSize="34"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Quem está treinando hoje?"
+                   FontSize="16"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,8" />
+
+            <CollectionView ItemsSource="{Binding Perfis}"
+                             SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Usuario">
+                        <Border StrokeShape="RoundRectangle 12"
+                                Margin="0,4"
+                                Padding="16,12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.SelecionarPerfilCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="12">
+                                <Label Text="👤" FontSize="22" VerticalOptions="Center" />
+                                <Label Text="{Binding Nome}"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="+ Adicionar perfil"
+                    Command="{Binding MostrarFormularioCriacaoCommand}"
+                    IsVisible="{Binding PodeAdicionarPerfil}"
+                    HorizontalOptions="Center"
+                    MaximumWidthRequest="340" />
+
+            <Label Text="Este dispositivo já tem o máximo de 5 perfis."
+                   TextColor="Gray"
+                   FontSize="13"
+                   HorizontalOptions="Center"
+                   IsVisible="{Binding LimiteDePerfilAtingido}" />
+
+            <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                                IsVisible="{Binding EstaCarregando}" />
+
+        </VerticalStackLayout>
+
+        <!-- ===================== FORMULÁRIO DE CRIAÇÃO ===================== -->
+        <VerticalStackLayout Grid.Row="1"
+                              Spacing="16"
+                              VerticalOptions="Center"
+                              IsVisible="{Binding ExibindoFormularioCriacao}">
+
+            <Label Text="💪 Pagnan Fit Training"
+                   FontSize="34"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Crie um novo perfil"
+                   FontSize="16"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,24" />
+
+            <Entry Placeholder="Nome do perfil"
+                   Text="{Binding Nome}" />
+
+            <Entry Placeholder="PIN de 4 dígitos"
+                   Text="{Binding Pin}"
+                   Keyboard="Numeric"
+                   IsPassword="True"
+                   MaxLength="4" />
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Gênero (opcional)" FontSize="13" TextColor="Gray" />
+                <HorizontalStackLayout Spacing="16"
+                                        RadioButtonGroup.GroupName="Genero"
+                                        RadioButtonGroup.SelectedValue="{Binding GeneroSelecionado}">
+                    <RadioButton Content="Masculino" Value="Masculino" />
+                    <RadioButton Content="Feminino" Value="Feminino" />
+                    <RadioButton Content="Não declarar" Value="NaoDeclarado" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <Label Text="{Binding MensagemErro}"
+                   TextColor="Red"
+                   IsVisible="{Binding TemErro}"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Criar perfil"
+                    Command="{Binding CriarPerfilCommand}"
+                    HorizontalOptions="Center"
+                    MaximumWidthRequest="340"
+                    Margin="0,16,0,0" />
+
+            <Button Text="Cancelar"
+                    Command="{Binding CancelarCriacaoCommand}"
+                    IsVisible="{Binding TemPerfis}"
+                    BackgroundColor="Transparent"
+                    TextColor="Gray"
+                    FontSize="14"
+                    HorizontalOptions="Center" />
+
+            <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                                IsVisible="{Binding EstaCarregando}" />
+
+        </VerticalStackLayout>
+
+        <!-- ===================== OVERLAY: CONFIRMAR PIN ===================== -->
+        <Grid Grid.Row="0" Grid.RowSpan="3"
+              BackgroundColor="#CC000000"
+              IsVisible="{Binding PedindoPin}">
+
+            <Border StrokeShape="RoundRectangle 16"
+                    Padding="24"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    WidthRequest="300"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="{Binding PerfilParaLogin.Nome, StringFormat='Olá, {0} 👋'}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Digite seu PIN"
+                           TextColor="Gray"
+                           HorizontalOptions="Center" />
+
+                    <Entry Placeholder="••••"
+                           Text="{Binding PinLogin}"
+                           Keyboard="Numeric"
+                           IsPassword="True"
+                           MaxLength="4"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="{Binding MensagemErroLogin}"
+                           TextColor="Red"
+                           IsVisible="{Binding TemErroLogin}"
+                           HorizontalOptions="Center" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="Entrar"
+                                Command="{Binding ConfirmarLoginCommand}" />
+
+                        <Button Grid.Column="1"
+                                Text="Cancelar"
+                                Command="{Binding CancelarLoginCommand}"
+                                BackgroundColor="Transparent" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
+             xmlns:views="clr-namespace:PagnanFitTraining.Maui.Views"
+             x:Class="PagnanFitTraining.Maui.Views.SelecionarExercicioPage"
+             x:DataType="vm:SelecionarExercicioViewModel"
+             Title="Escolher exercício">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Escolher exercício"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <ContentPage.Resources>
+
+        <DataTemplate x:Key="HeaderTemplate" x:DataType="vm:GrupoHeaderItem">
+            <Grid ColumnDefinitions="Auto,*,Auto" Padding="4,14,4,4">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnGrupoTapped" />
+                </Grid.GestureRecognizers>
+
+                <Label Grid.Column="0"
+                       Text="{Binding Icone}"
+                       FontSize="14"
+                       TextColor="#A69AF0"
+                       WidthRequest="20"
+                       VerticalOptions="Center" />
+
+                <Label Grid.Column="1"
+                       Text="{Binding NomeGrupo}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="#A69AF0"
+                       VerticalOptions="Center" />
+
+                <Label Grid.Column="2"
+                       Text="{Binding Exercicios.Count}"
+                       FontSize="12"
+                       TextColor="#A69AF0"
+                       Opacity="0.7"
+                       VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ItemTemplate" x:DataType="models:Exercicio">
+            <Frame BackgroundColor="#2E2E38"
+                   CornerRadius="12"
+                   Padding="14"
+                   HasShadow="False"
+                   Margin="0,2">
+                <Label Text="{Binding Nome}"
+                       FontSize="15"
+                       TextColor="White" />
+            </Frame>
+        </DataTemplate>
+
+        <views:ExercicioTemplateSelector x:Key="Seletor"
+                                          HeaderTemplate="{StaticResource HeaderTemplate}"
+                                          ItemTemplate="{StaticResource ItemTemplate}" />
+
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+
+        <Entry Grid.Row="0"
+               Placeholder="Buscar por nome ou grupo muscular"
+               Text="{Binding Filtro}"
+               Margin="0,0,0,12" />
+
+        <ActivityIndicator Grid.Row="1"
+                            IsRunning="{Binding EstaCarregando}"
+                            IsVisible="{Binding EstaCarregando}"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+
+        <CollectionView Grid.Row="1"
+                         x:Name="ListaExercicios"
+                         ItemsSource="{Binding Itens}"
+                         ItemTemplate="{StaticResource Seletor}"
+                         SelectionMode="Single"
+                         SelectionChanged="OnExercicioSelecionado" />
+
+    </Grid>
+
+</ContentPage>

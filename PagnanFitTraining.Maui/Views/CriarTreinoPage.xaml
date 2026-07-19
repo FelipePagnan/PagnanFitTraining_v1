@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             x:Class="PagnanFitTraining.Maui.Views.CriarTreinoPage"
+             x:DataType="vm:CriarTreinoViewModel"
+             Title="{Binding TituloPagina}">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="{Binding TituloPagina}"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid>
+
+        <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                            IsVisible="{Binding EstaCarregando}"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+
+        <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Entry Placeholder="Nome do treino (ex: Meu treino de força)"
+                   Text="{Binding Nome}" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Frequência semanal" FontSize="14" TextColor="Gray" />
+                <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                    <Button Text="−" WidthRequest="44" Clicked="OnDiminuirFrequenciaClicked" />
+                    <Label Text="{Binding FrequenciaSemanal, StringFormat='{0}x por semana'}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+                    <Button Text="+" WidthRequest="44" Clicked="OnAumentarFrequenciaClicked" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Dias}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="14" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DiaCriacaoItem">
+                        <Frame BackgroundColor="#2E2E38"
+                               CornerRadius="14"
+                               Padding="16"
+                               HasShadow="False">
+                            <VerticalStackLayout Spacing="10">
+
+                                <Entry Placeholder="Nome do dia (ex: Treino A, Peito e Tríceps...)"
+                                       Text="{Binding NomeDia}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="White" />
+
+                                <CollectionView ItemsSource="{Binding Exercicios}">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ExercicioCriacaoItem">
+                                            <VerticalStackLayout Padding="0,6" Spacing="4">
+                                                <Grid ColumnDefinitions="*,Auto">
+                                                    <Label Grid.Column="0"
+                                                           Text="{Binding NomeExercicio}"
+                                                           TextColor="White"
+                                                           Opacity="0.9"
+                                                           FontSize="14"
+                                                           VerticalOptions="Center" />
+                                                    <Button Grid.Column="1"
+                                                            Text="✕"
+                                                            WidthRequest="32"
+                                                            HeightRequest="32"
+                                                            Padding="0"
+                                                            FontSize="13"
+                                                            Clicked="OnRemoverExercicioClicked" />
+                                                </Grid>
+
+                                                <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                                    <Label Text="Séries:" FontSize="12" TextColor="White" Opacity="0.6" VerticalOptions="Center" />
+                                                    <Button Text="−" WidthRequest="28" HeightRequest="28" Padding="0" FontSize="12" Clicked="OnDiminuirSeriesClicked" />
+                                                    <Label Text="{Binding Series}" FontSize="13" TextColor="White" WidthRequest="18" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                                                    <Button Text="+" WidthRequest="28" HeightRequest="28" Padding="0" FontSize="12" Clicked="OnAumentarSeriesClicked" />
+
+                                                    <Label Text="Reps:" FontSize="12" TextColor="White" Opacity="0.6" VerticalOptions="Center" Margin="10,0,0,0" />
+                                                    <Button Text="−" WidthRequest="28" HeightRequest="28" Padding="0" FontSize="12" Clicked="OnDiminuirRepeticoesClicked" />
+                                                    <Label Text="{Binding Repeticoes}" FontSize="13" TextColor="White" WidthRequest="24" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                                                    <Button Text="+" WidthRequest="28" HeightRequest="28" Padding="0" FontSize="12" Clicked="OnAumentarRepeticoesClicked" />
+                                                </HorizontalStackLayout>
+                                            </VerticalStackLayout>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+
+                                <Button Text="+ Adicionar exercício"
+                                        Clicked="OnAdicionarExercicioClicked"
+                                        HorizontalOptions="Center"
+                                        MaximumWidthRequest="260"
+                                        FontSize="13" />
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Salvar treino"
+                    Command="{Binding SalvarTreinoCommand}"
+                    HorizontalOptions="Center"
+                    MaximumWidthRequest="340"
+                    Margin="0,8,0,0" />
+
+            <Button Text="Cancelar"
+                    Command="{Binding CancelarCommand}"
+                    IsVisible="{Binding ModoEdicao}"
+                    BackgroundColor="Transparent"
+                    TextColor="Gray"
+                    FontSize="14"
+                    HorizontalOptions="Center" />
+
+            <ActivityIndicator IsRunning="{Binding EstaSalvando}"
+                                IsVisible="{Binding EstaSalvando}" />
+
+        </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

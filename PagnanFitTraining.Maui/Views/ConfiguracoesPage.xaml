@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             x:Class="PagnanFitTraining.Maui.Views.ConfiguracoesPage"
+             x:DataType="vm:ConfiguracoesViewModel"
+             Title="Configurações">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Configurações"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid>
+
+        <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                            IsVisible="{Binding EstaCarregando}"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+
+        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Start" IsVisible="{Binding NaoEstaCarregando}">
+
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   Padding="18"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Seus dados" FontSize="15" FontAttributes="Bold" TextColor="White" />
+
+                    <Entry Placeholder="Seu nome"
+                           Text="{Binding Nome}" />
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Gênero" FontSize="13" TextColor="Gray" />
+                        <HorizontalStackLayout Spacing="16"
+                                                RadioButtonGroup.GroupName="GeneroConfig"
+                                                RadioButtonGroup.SelectedValue="{Binding GeneroSelecionado}">
+                            <RadioButton Content="Masculino" Value="Masculino" />
+                            <RadioButton Content="Feminino" Value="Feminino" />
+                            <RadioButton Content="Não declarar" Value="NaoDeclarado" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding MensagemErro}"
+                           TextColor="Red"
+                           IsVisible="{Binding TemErro}" />
+
+                    <Button Text="Salvar alterações"
+                            Command="{Binding SalvarCommand}"
+                            HorizontalOptions="Start"
+                            MaximumWidthRequest="260"
+                            Margin="0,4,0,0" />
+
+                    <ActivityIndicator IsRunning="{Binding EstaSalvando}"
+                                        IsVisible="{Binding EstaSalvando}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   Padding="18"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Excluir perfil" FontSize="15" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Apaga também todos os treinos e o histórico salvos neste perfil. Essa ação não pode ser desfeita."
+                           TextColor="Gray"
+                           FontSize="13" />
+                    <Button Text="🗑  Excluir perfil"
+                            Command="{Binding AbrirConfirmacaoExclusaoCommand}"
+                            BackgroundColor="Transparent"
+                            TextColor="#FF6B6B"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            HorizontalOptions="Start"
+                            Padding="0"
+                            Margin="0,4,0,0" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+
+        <!-- ===================== OVERLAY: CONFIRMAR EXCLUSÃO COM PIN ===================== -->
+        <Grid BackgroundColor="#CC000000"
+              IsVisible="{Binding ExibindoConfirmacaoExclusao}">
+
+            <Border StrokeShape="RoundRectangle 16"
+                    Padding="24"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    WidthRequest="300"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Excluir perfil"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="Red"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Digite seu PIN pra confirmar. Essa ação não pode ser desfeita."
+                           TextColor="Gray"
+                           FontSize="13"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+
+                    <Entry Placeholder="••••"
+                           Text="{Binding PinExclusao}"
+                           Keyboard="Numeric"
+                           IsPassword="True"
+                           MaxLength="4"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="{Binding MensagemErroExclusao}"
+                           TextColor="Red"
+                           IsVisible="{Binding TemErroExclusao}"
+                           HorizontalOptions="Center" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="Excluir"
+                                Command="{Binding ConfirmarExclusaoCommand}"
+                                BackgroundColor="#B00020"
+                                TextColor="White" />
+
+                        <Button Grid.Column="1"
+                                Text="Cancelar"
+                                Command="{Binding CancelarExclusaoCommand}"
+                                BackgroundColor="Transparent" />
+                    </Grid>
+
+                    <ActivityIndicator IsRunning="{Binding EstaExcluindo}"
+                                        IsVisible="{Binding EstaExcluindo}" />
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

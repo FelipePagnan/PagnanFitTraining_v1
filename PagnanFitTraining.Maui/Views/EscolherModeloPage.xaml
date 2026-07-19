@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
+             xmlns:views="clr-namespace:PagnanFitTraining.Maui.Views"
+             x:Class="PagnanFitTraining.Maui.Views.EscolherModeloPage"
+             x:DataType="vm:EscolherModeloViewModel"
+             Title="Escolher treino">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Escolher treino"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <ContentPage.Resources>
+
+        <DataTemplate x:Key="HeaderNivelTemplate" x:DataType="vm:NivelHeaderItem">
+            <Grid ColumnDefinitions="Auto,*,Auto" Padding="4,14,4,4">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnGrupoTapped" />
+                </Grid.GestureRecognizers>
+
+                <Label Grid.Column="0"
+                       Text="{Binding Icone}"
+                       FontSize="14"
+                       TextColor="#A69AF0"
+                       WidthRequest="20"
+                       VerticalOptions="Center" />
+
+                <Label Grid.Column="1"
+                       Text="{Binding Titulo}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="#A69AF0"
+                       VerticalOptions="Center" />
+
+                <Label Grid.Column="2"
+                       Text="{Binding Modelos.Count}"
+                       FontSize="12"
+                       TextColor="#A69AF0"
+                       Opacity="0.7"
+                       VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ItemModeloTemplate" x:DataType="models:ModeloTreino">
+            <Frame BackgroundColor="#2E2E38"
+                   CornerRadius="16"
+                   Padding="20"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding Nome}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="{Binding FrequenciaSemanal, StringFormat='{0}x por semana'}"
+                           FontSize="14"
+                           TextColor="White"
+                           Opacity="0.7" />
+                </VerticalStackLayout>
+            </Frame>
+        </DataTemplate>
+
+        <views:ModeloTreinoTemplateSelector x:Key="SeletorModelo"
+                                             HeaderTemplate="{StaticResource HeaderNivelTemplate}"
+                                             ItemTemplate="{StaticResource ItemModeloTemplate}" />
+
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="20,20,20,0">
+
+        <Label Grid.Row="0"
+               Text="{Binding Trilha}"
+               FontSize="13"
+               TextColor="#A69AF0"
+               Opacity="0.85"
+               Margin="0,0,0,8" />
+
+        <Grid Grid.Row="1">
+
+            <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                                IsVisible="{Binding EstaCarregando}"
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center" />
+
+            <VerticalStackLayout IsVisible="{Binding ListaVazia}"
+                                  VerticalOptions="Center"
+                                  HorizontalOptions="Center"
+                                  Spacing="8"
+                                  Padding="24">
+                <Label Text="Ainda não temos treinos prontos aqui"
+                       FontSize="16"
+                       TextColor="Gray"
+                       HorizontalOptions="Center" />
+                <Label Text="Novos modelos chegam em breve — ou monte o seu em &quot;Criar treino&quot;"
+                       FontSize="14"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <CollectionView x:Name="ListaModelos"
+                             ItemsSource="{Binding Itens}"
+                             ItemTemplate="{StaticResource SeletorModelo}"
+                             IsVisible="{Binding TemModelos}"
+                             SelectionMode="Single"
+                             SelectionChanged="OnModeloSelecionado">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="14" />
+                </CollectionView.ItemsLayout>
+            </CollectionView>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             x:Class="PagnanFitTraining.Maui.Views.CronometroPage"
+             x:DataType="vm:CronometroViewModel"
+             Title="Cronômetro">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Cronômetro"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <VerticalStackLayout Padding="24" Spacing="40" VerticalOptions="Center" HorizontalOptions="Center">
+
+        <Frame WidthRequest="260"
+               HeightRequest="260"
+               CornerRadius="130"
+               Padding="0"
+               BackgroundColor="{StaticResource CardBackground}"
+               BorderColor="{StaticResource Primary}"
+               HasShadow="False"
+               HorizontalOptions="Center">
+            <Label Text="{Binding TempoFormatado}"
+                   FontSize="40"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+        </Frame>
+
+        <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="24" HorizontalOptions="Center">
+
+            <Frame Grid.Column="0"
+                   WidthRequest="100"
+                   HeightRequest="100"
+                   CornerRadius="50"
+                   Padding="0"
+                   BackgroundColor="{StaticResource CardBackground}"
+                   HasShadow="False">
+                <Button Text="Zerar"
+                        Command="{Binding ZerarCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        FontSize="14" />
+            </Frame>
+
+            <Frame Grid.Column="1"
+                   WidthRequest="130"
+                   HeightRequest="130"
+                   CornerRadius="65"
+                   Padding="0"
+                   BackgroundColor="{StaticResource Primary}"
+                   HasShadow="False">
+                <Button Text="{Binding TextoBotaoPrincipal}"
+                        Command="{Binding AlternarExecucaoCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold" />
+            </Frame>
+
+        </Grid>
+
+    </VerticalStackLayout>
+
+</ContentPage>

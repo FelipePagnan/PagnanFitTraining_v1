@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
+             x:Class="PagnanFitTraining.Maui.Views.ProgressaoPage"
+             x:DataType="vm:ProgressaoViewModel"
+             Title="Progressão">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Progressão"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid>
+
+        <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                            IsVisible="{Binding EstaCarregando}"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+
+        <VerticalStackLayout IsVisible="{Binding ListaVazia}"
+                              VerticalOptions="Center"
+                              HorizontalOptions="Center"
+                              Spacing="8"
+                              Padding="24">
+            <Label Text="Ainda não há progressão registrada"
+                   FontSize="16"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+            <Label Text="Execute algum treino e registre a carga usada em cada exercício pra começar a acompanhar sua evolução aqui"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="ListaExercicios"
+                         ItemsSource="{Binding Exercicios}"
+                         IsVisible="{Binding TemExercicios}"
+                         SelectionMode="Single"
+                         SelectionChanged="OnExercicioSelecionado"
+                         Margin="20">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Exercicio">
+                    <Frame BackgroundColor="{StaticResource CardBackground}"
+                           CornerRadius="14"
+                           Padding="16"
+                           HasShadow="False">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Nome}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="White" />
+                            <Label Text="{Binding GrupoMuscular}"
+                                   FontSize="13"
+                                   TextColor="White"
+                                   Opacity="0.6" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

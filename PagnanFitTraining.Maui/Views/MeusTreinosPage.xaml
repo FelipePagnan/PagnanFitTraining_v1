@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
+             x:Class="PagnanFitTraining.Maui.Views.MeusTreinosPage"
+             x:DataType="vm:MeusTreinosViewModel"
+             Title="Meus treinos">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Meus treinos"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid RowDefinitions="Auto,*" Padding="20,20,20,0">
+
+        <Entry Grid.Row="0"
+               Placeholder="Buscar treino"
+               Text="{Binding Filtro}"
+               Margin="0,0,0,12" />
+
+        <Grid Grid.Row="1">
+
+            <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                                IsVisible="{Binding EstaCarregando}"
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center" />
+
+            <VerticalStackLayout IsVisible="{Binding ListaVazia}"
+                                  VerticalOptions="Center"
+                                  HorizontalOptions="Center"
+                                  Spacing="8"
+                                  Padding="24">
+                <Label Text="Você ainda não tem treinos salvos"
+                       FontSize="16"
+                       TextColor="Gray"
+                       HorizontalOptions="Center" />
+                <Label Text="Volte no Início e escolha &quot;Usar treino montado&quot; para começar"
+                       FontSize="14"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Label IsVisible="{Binding BuscaSemResultado}"
+                   Text="Nenhum treino encontrado com esse nome"
+                   FontSize="15"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+
+            <CollectionView x:Name="ListaTreinos"
+                             ItemsSource="{Binding Treinos}"
+                             IsVisible="{Binding TemTreinos}"
+                             SelectionMode="Single"
+                             SelectionChanged="OnTreinoSelecionado">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="14" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Treino">
+                        <Frame BackgroundColor="{StaticResource CardBackground}"
+                               CornerRadius="16"
+                               Padding="20"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                                    <Label Text="{Binding Nome}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="White" />
+                                    <Label Text="{Binding FrequenciaSemanal, StringFormat='{0}x por semana'}"
+                                           FontSize="14"
+                                           TextColor="White"
+                                           Opacity="0.7" />
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1"
+                                        Text="☆"
+                                        FontSize="28"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{StaticResource AccentText}"
+                                        Padding="8"
+                                        WidthRequest="52"
+                                        HeightRequest="52"
+                                        VerticalOptions="Center"
+                                        Clicked="OnFavoritarClicked">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding EhFavorito}" Value="True">
+                                            <Setter Property="Text" Value="⭐" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

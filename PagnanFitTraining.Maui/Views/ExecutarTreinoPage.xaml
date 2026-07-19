@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             x:Class="PagnanFitTraining.Maui.Views.ExecutarTreinoPage"
+             x:DataType="vm:ExecutarTreinoViewModel"
+             Title="Executar treino">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Executar treino"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid>
+
+        <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                            IsVisible="{Binding EstaCarregando}"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+
+        <ScrollView IsVisible="{Binding NaoEstaCarregando}">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <Label Text="{Binding TituloDia}"
+                       FontSize="22"
+                       FontAttributes="Bold" />
+
+                <Frame IsVisible="{Binding TimerAtivo}"
+                       BackgroundColor="{StaticResource Primary}"
+                       CornerRadius="14"
+                       Padding="16"
+                       HasShadow="False">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="Descanso" FontSize="13" TextColor="White" Opacity="0.85" />
+                            <Label Text="{Binding TempoFormatado}" FontSize="30" FontAttributes="Bold" TextColor="White" />
+                        </VerticalStackLayout>
+
+                        <Button Grid.Column="1"
+                                Text="Parar"
+                                Command="{Binding PararDescansoCommand}"
+                                BackgroundColor="Transparent"
+                                TextColor="White"
+                                VerticalOptions="Center" />
+                    </Grid>
+                </Frame>
+
+                <CollectionView ItemsSource="{Binding Itens}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ItemExecucaoViewModel">
+                            <Frame BackgroundColor="{StaticResource CardBackground}"
+                                   CornerRadius="14"
+                                   Padding="16"
+                                   HasShadow="False">
+                                <VerticalStackLayout Spacing="10">
+
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                            <Label Text="{Binding NomeExercicio}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="White" />
+                                            <Label Text="{Binding AlvoTexto}"
+                                                   FontSize="12"
+                                                   TextColor="White"
+                                                   Opacity="0.6" />
+                                        </VerticalStackLayout>
+
+                                        <CheckBox Grid.Column="1"
+                                                  IsChecked="{Binding Concluido}"
+                                                  VerticalOptions="Center"
+                                                  CheckedChanged="OnConcluidoChanged" />
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                            <Label Text="Carga (kg)" FontSize="11" TextColor="White" Opacity="0.5" />
+                                            <Entry Placeholder="ex: 20"
+                                                   Text="{Binding CargaTexto}"
+                                                   Keyboard="Numeric"
+                                                   TextColor="White"
+                                                   Unfocused="OnCampoAlterado" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                            <Label Text="Repetições" FontSize="11" TextColor="White" Opacity="0.5" />
+                                            <Entry Placeholder="ex: 12"
+                                                   Text="{Binding RepeticoesTexto}"
+                                                   Keyboard="Numeric"
+                                                   TextColor="White"
+                                                   Unfocused="OnCampoAlterado" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Button Text="Finalizar treino"
+                        Command="{Binding FinalizarCommand}"
+                        HorizontalOptions="Center"
+                        MaximumWidthRequest="340"
+                        Margin="0,8,0,0" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

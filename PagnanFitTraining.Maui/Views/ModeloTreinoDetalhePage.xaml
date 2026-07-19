@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
+             x:Class="PagnanFitTraining.Maui.Views.ModeloTreinoDetalhePage"
+             x:DataType="vm:ModeloTreinoDetalheViewModel"
+             Title="Detalhes do treino">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Detalhes do treino"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid>
+
+        <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                            IsVisible="{Binding EstaCarregando}"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+
+        <ScrollView IsVisible="{Binding NaoEstaCarregando}">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <Label Text="{Binding Modelo.Nome}"
+                       FontSize="24"
+                       FontAttributes="Bold" />
+
+                <Label Text="{Binding Modelo.FrequenciaSemanal, StringFormat='{0}x por semana'}"
+                       FontSize="14"
+                       TextColor="Gray" />
+
+                <CollectionView ItemsSource="{Binding Modelo.Dias}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ModeloTreinoDia">
+                            <Frame BackgroundColor="#2E2E38"
+                                   CornerRadius="14"
+                                   Padding="16"
+                                   HasShadow="False">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="{Binding Titulo}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White" />
+
+                                    <CollectionView ItemsSource="{Binding Exercicios}">
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate x:DataType="models:ModeloTreinoExercicio">
+                                                <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                                                    <Label Grid.Column="0"
+                                                           Text="{Binding Exercicio.Nome}"
+                                                           TextColor="White"
+                                                           Opacity="0.85"
+                                                           FontSize="14" />
+                                                    <Label Grid.Column="1"
+                                                           Text="{Binding SeriesRepeticoesTexto}"
+                                                           TextColor="White"
+                                                           Opacity="0.6"
+                                                           FontSize="13" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Button Text="Usar este treino"
+                        Command="{Binding UsarEsteTreinoCommand}"
+                        HorizontalOptions="Center"
+                        MaximumWidthRequest="340"
+                        Margin="0,12,0,0" />
+
+                <ActivityIndicator IsRunning="{Binding EstaSalvando}"
+                                    IsVisible="{Binding EstaSalvando}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

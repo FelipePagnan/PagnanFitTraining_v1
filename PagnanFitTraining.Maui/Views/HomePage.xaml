@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             x:Class="PagnanFitTraining.Maui.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
+             Title="Pagnan Fit Training">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Pagnan Fit Training"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <Label Text="{Binding NomeUsuario, StringFormat='Olá, {0} 👋'}"
+                   FontSize="26"
+                   FontAttributes="Bold" />
+
+            <Label Text="O que você quer fazer hoje?"
+                   FontSize="16"
+                   TextColor="Gray"
+                   Margin="0,0,0,12" />
+
+            <!-- Card: Usar treino montado -->
+            <Frame BackgroundColor="{StaticResource Primary}"
+                   CornerRadius="16"
+                   Padding="20"
+                   HasShadow="False">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirUsarTreinoMontadoCommand}" />
+                </Frame.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="📋 Usar treino montado"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="Escolha um modelo pronto: ABC, ABCD e outros"
+                           FontSize="14"
+                           TextColor="White"
+                           Opacity="0.9" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Card: Criar treino -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   Padding="20"
+                   HasShadow="False">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirCriarTreinoCommand}" />
+                </Frame.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="➕ Criar treino"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="Monte seu treino do zero, exercício por exercício"
+                           FontSize="14"
+                           TextColor="White"
+                           Opacity="0.7" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Card: Meus treinos -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   Padding="20"
+                   HasShadow="False">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirMeusTreinosCommand}" />
+                </Frame.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="📁 Meus treinos"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="Veja os treinos que você já salvou"
+                           FontSize="14"
+                           TextColor="White"
+                           Opacity="0.7" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Card: Progressão -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   Padding="20"
+                   HasShadow="False">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirProgressaoCommand}" />
+                </Frame.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="📈 Progressão"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="Veja a evolução de carga nos seus exercícios"
+                           FontSize="14"
+                           TextColor="White"
+                           Opacity="0.7" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

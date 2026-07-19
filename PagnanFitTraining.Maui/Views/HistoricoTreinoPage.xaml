@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             x:Class="PagnanFitTraining.Maui.Views.HistoricoTreinoPage"
+             x:DataType="vm:HistoricoTreinoViewModel"
+             Title="Histórico">
+
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill">
+            <Label Text="Histórico"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid>
+
+        <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                            IsVisible="{Binding EstaCarregando}"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+
+        <VerticalStackLayout IsVisible="{Binding HistoricoVazio}"
+                              VerticalOptions="Center"
+                              HorizontalOptions="Center"
+                              Spacing="8"
+                              Padding="24">
+            <Label Text="Nenhuma execução registrada ainda"
+                   FontSize="16"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+            <Label Text="Execute um dos dias desse treino pra começar seu histórico"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <CollectionView ItemsSource="{Binding Itens}"
+                         IsVisible="{Binding TemHistorico}"
+                         Margin="20">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:ItemHistoricoViewModel">
+                    <Frame BackgroundColor="{StaticResource CardBackground}"
+                           CornerRadius="14"
+                           Padding="16"
+                           HasShadow="False">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding DataTexto}"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="White" />
+                            <Label Text="{Binding DiaTexto}"
+                                   FontSize="13"
+                                   TextColor="{StaticResource AccentText}" />
+                            <Label Text="{Binding ProgressoTexto}"
+                                   FontSize="13"
+                                   TextColor="White"
+                                   Opacity="0.7" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
