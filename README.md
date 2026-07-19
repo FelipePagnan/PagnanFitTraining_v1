@@ -204,7 +204,7 @@ O banco é inicializado automaticamente através do processo de Seed, carregando
 Software Engineer especializado em desenvolvimento .NET, arquitetura de software e aplicações multiplataforma.
 
 LinkedIn:
-https://www.linkedin.com
+https://www.linkedin.com/in/felipe-pagnan/
 
 ---
 
