@@ -211,5 +211,4 @@ https://www.linkedin.com/in/felipe-pagnan/
 ## 📄 Licença
 
 Este projeto está sob a licença Pagnan.
-
 Sinta-se à vontade para estudar, utilizar e contribuir com melhorias.
