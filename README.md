@@ -205,7 +205,6 @@ Software Engineer especializado em desenvolvimento .NET, arquitetura de software
 
 LinkedIn:
 https://www.linkedin.com/in/felipe-pagnan/
-
 ---
 
 ## 📄 Licença
