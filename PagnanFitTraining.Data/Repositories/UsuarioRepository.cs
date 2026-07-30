@@ -59,10 +59,6 @@ public class UsuarioRepository : IUsuarioRepository
     {
         using var db = _dbContextFactory.CreateDbContext();
 
-        // Precisamos carregar TODA a árvore de dados do usuário antes de remover.
-        // O "Cascade" configurado no modelo só funciona de verdade pras entidades
-        // que já estão carregadas na memória do DbContext — senão o SQLite recusa
-        // apagar o usuário enquanto ainda existirem treinos apontando pra ele.
         var usuario = await db.Usuarios
             .Include(u => u.Treinos)
                 .ThenInclude(t => t.Dias)
@@ -72,8 +68,6 @@ public class UsuarioRepository : IUsuarioRepository
         if (usuario is null)
             return;
 
-        // As sessões de treino executadas (histórico) penduram em TreinoDia,
-        // não diretamente em Usuario, então precisam ser carregadas à parte.
         var treinoDiaIds = usuario.Treinos
             .SelectMany(t => t.Dias)
             .Select(d => d.Id)
@@ -88,6 +82,13 @@ public class UsuarioRepository : IUsuarioRepository
 
             db.SessoesTreino.RemoveRange(sessoes);
         }
+        
+        var exerciciosPessoais = await db.Exercicios
+            .Where(e => e.UsuarioId == id)
+            .ToListAsync();
+
+        if (exerciciosPessoais.Count > 0)
+            db.Exercicios.RemoveRange(exerciciosPessoais);
 
         db.Usuarios.Remove(usuario);
         await db.SaveChangesAsync();

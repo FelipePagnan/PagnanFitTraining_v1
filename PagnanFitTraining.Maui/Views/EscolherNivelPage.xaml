@@ -2,60 +2,65 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:local="clr-namespace:PagnanFitTraining.Maui"
              x:Class="PagnanFitTraining.Maui.Views.EscolherNivelPage"
              x:DataType="vm:EscolherNivelViewModel"
              Title="Usar treino montado">
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Usar treino montado"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Usar treino montado" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
-    <VerticalStackLayout Padding="20" Spacing="14">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12" MaximumWidthRequest="560" HorizontalOptions="Fill">
 
-        <Label Text="{Binding Trilha}"
-               FontSize="13"
-               TextColor="#A69AF0"
-               Opacity="0.85" />
+            <Label Text="{Binding Trilha}"
+                   FontSize="13"
+                   TextColor="{StaticResource AccentText}" />
 
-        <Label Text="Qual seu nível de experiência?"
-               FontSize="18"
-               FontAttributes="Bold"
-               Margin="0,0,0,8" />
+            <Label Text="Qual seu nível de experiência?"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   Margin="0,4,0,8" />
 
-        <CollectionView x:Name="ListaOpcoes"
-                         ItemsSource="{Binding Opcoes}"
-                         SelectionMode="Single"
-                         SelectionChanged="OnOpcaoSelecionada">
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Vertical" ItemSpacing="14" />
-            </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="vm:OpcaoEscolha">
-                    <Frame BackgroundColor="#2E2E38"
-                           CornerRadius="16"
-                           Padding="20"
-                           HasShadow="False">
-                        <HorizontalStackLayout Spacing="14" VerticalOptions="Center">
-                            <Label Text="{Binding Icone}" FontSize="26" VerticalOptions="Center" />
-                            <Label Text="{Binding Texto}"
-                                   FontSize="18"
-                                   FontAttributes="Bold"
-                                   TextColor="White"
-                                   VerticalOptions="Center" />
-                        </HorizontalStackLayout>
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+            <CollectionView x:Name="ListaOpcoes"
+                            ItemsSource="{Binding Opcoes}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnOpcaoSelecionada">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:OpcaoEscolha">
+                        <Border Style="{StaticResource CardBorder}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Border Grid.Column="0"
+                                        WidthRequest="44" HeightRequest="44"
+                                        BackgroundColor="{StaticResource AvatarTint}"
+                                        Stroke="Transparent" StrokeThickness="0"
+                                        VerticalOptions="Center">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="22" />
+                                    </Border.StrokeShape>
+                                    <Label Text="{Binding Icone}" FontFamily="MaterialSymbols" FontSize="22"
+                                           TextColor="{StaticResource AvatarTextForte}"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Grid.Column="1" Text="{Binding Texto}"
+                                       FontSize="17" FontAttributes="Bold" TextColor="White"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.ChevronRight}" FontSize="24"
+                                       TextColor="{StaticResource AccentText}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
-    </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>

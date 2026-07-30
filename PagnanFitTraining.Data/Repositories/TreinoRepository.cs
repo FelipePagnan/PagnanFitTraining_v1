@@ -80,11 +80,6 @@ public class TreinoRepository : ITreinoRepository
         treino.Nome = nome;
         treino.FrequenciaSemanal = frequenciaSemanal;
 
-        // Casa os dias/exercícios que já existem (por Letra e por ExercicioId) pra
-        // manter os mesmos registros no banco em vez de apagar e recriar tudo —
-        // isso preserva o histórico de execuções (SessaoExercicio) que aponta pra
-        // esses registros, e só mexe no que realmente mudou.
-
         var diasParaRemover = treino.Dias
             .Where(d => novosDias.All(nd => nd.Letra != d.Letra))
             .ToList();

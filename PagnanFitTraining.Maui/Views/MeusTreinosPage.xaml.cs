@@ -1,4 +1,8 @@
+using CommunityToolkit.Maui;
+using CommunityToolkit.Maui.Extensions;
+using CommunityToolkit.Maui.Views;
 using PagnanFitTraining.Core.Models;
+using PagnanFitTraining.Maui.Popups;
 using PagnanFitTraining.Maui.ViewModels;
 
 namespace PagnanFitTraining.Maui.Views;
@@ -16,19 +20,43 @@ public partial class MeusTreinosPage : ContentPage
         Loaded += async (_, _) => await _viewModel.CarregarAsync();
     }
 
-    private async void OnTreinoSelecionado(object? sender, SelectionChangedEventArgs e)
+    private async void OnTreinoTapped(object? sender, TappedEventArgs e)
     {
-        if (e.CurrentSelection.FirstOrDefault() is not Treino treino)
-            return;
-
-        ListaTreinos.SelectedItem = null;
-
-        await _viewModel.SelecionarTreinoCommand.ExecuteAsync(treino);
+        if (sender is Element { BindingContext: Treino treino })
+            await _viewModel.SelecionarTreinoCommand.ExecuteAsync(treino);
     }
 
-    private async void OnFavoritarClicked(object? sender, EventArgs e)
+    private async void OnAbrirMenuClicked(object? sender, EventArgs e)
     {
-        if (sender is Button { BindingContext: Treino treino })
-            await _viewModel.AlternarFavoritoAsync(treino);
+        if (sender is not Button { BindingContext: Treino treino })
+            return;
+
+        var popup = new AcoesTreinoPopup(treino.Nome, treino.EhFavorito);
+        var resultado = await this.ShowPopupAsync<string>(popup, PopupOptions.Empty, CancellationToken.None);
+
+        if (resultado.WasDismissedByTappingOutsideOfPopup)
+            return;
+
+        switch (resultado.Result)
+        {
+            case "favoritar":
+                await _viewModel.AlternarFavoritoAsync(treino);
+                break;
+            case "editar":
+                await _viewModel.EditarAsync(treino);
+                break;
+            case "duplicar":
+                await _viewModel.DuplicarAsync(treino);
+                break;
+            case "exportar":
+                await _viewModel.ExportarAsync(treino);
+                break;
+            case "historico":
+                await _viewModel.VerHistoricoAsync(treino);
+                break;
+            case "excluir":
+                await _viewModel.ExcluirAsync(treino);
+                break;
+        }
     }
 }

@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using PagnanFitTraining.Maui;
 using PagnanFitTraining.Core.Models;
 
 namespace PagnanFitTraining.Maui.ViewModels;
@@ -14,14 +15,13 @@ public partial class EscolherNivelViewModel : ObservableObject
 
     public List<OpcaoEscolha> Opcoes { get; } = new()
     {
-        new("Iniciante", "🌱", nameof(NivelTreino.Iniciante)),
-        new("Intermediário", "⚙️", nameof(NivelTreino.Intermediario)),
-        new("Avançado", "🔥", nameof(NivelTreino.Avancado)),
+        new("Iniciante", AppIcons.Eco, nameof(NivelTreino.Iniciante)),
+        new("Intermediário", AppIcons.Settings, nameof(NivelTreino.Intermediario)),
+        new("Avançado", AppIcons.Whatshot, nameof(NivelTreino.Avancado)),
     };
 
     public async Task SelecionarAsync(OpcaoEscolha opcao)
     {
-        // Treinos Especiais não se dividem por objetivo — vai direto pra lista.
         if (Categoria == nameof(CategoriaTreino.EspecialIdosos))
         {
             await Shell.Current.GoToAsync(

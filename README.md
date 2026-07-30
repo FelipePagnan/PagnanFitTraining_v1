@@ -1,53 +1,51 @@
 # 🏋️ Pagnan Fit Training
 
-Aplicativo mobile desenvolvido com **.NET MAUI** para auxiliar praticantes de musculação no gerenciamento de treinos, acompanhamento de evolução e execução de fichas de treinamento.
+Aplicativo mobile desenvolvido com **.NET MAUI** para auxiliar praticantes de musculação no gerenciamento de treinos, acompanhamento da evolução e execução de fichas de treinamento.
 
-O projeto foi construído utilizando arquitetura em camadas, seguindo os princípios de separação de responsabilidades, MVVM e persistência local de dados.
+O projeto foi desenvolvido utilizando uma arquitetura em camadas, promovendo a separação de responsabilidades entre interface, regras de negócio e persistência de dados. A aplicação segue o padrão **MVVM**, utiliza **Entity Framework Core** para acesso aos dados e **SQLite** para armazenamento local das informações.
 
 ---
 
 ## 📱 Funcionalidades
 
-### Treinos Prontos
+### Treinos
 
-* Modelos de treino pré-configurados
-* Treinos masculinos
-* Treinos femininos
-* Treinos para idosos
-* Diferentes níveis de experiência
+- Criação de fichas de treino personalizadas
+- Edição e exclusão de treinos
+- Organização dos exercícios por sessão
+- Gerenciamento completo dos treinos
 
-### Treinos Personalizados
+### Exercícios
 
-* Criação de fichas personalizadas
-* Seleção de exercícios
-* Organização por sessões
-* Gerenciamento completo do treino
+- Cadastro de exercícios
+- Associação de exercícios aos treinos
+- Organização por grupos musculares
+- Biblioteca de exercícios
 
-### Execução de Treino
+### Execução de Treinos
 
-* Registro de séries
-* Registro de cargas
-* Controle de progresso
-* Cronômetro de descanso
-* Histórico de execução
+- Registro das séries realizadas
+- Controle das cargas utilizadas
+- Cronômetro de descanso
+- Registro das sessões de treino
+- Histórico de execuções
 
-### Evolução e Progressão
+### Evolução
 
-* Acompanhamento de cargas
-* Histórico de exercícios
-* Visualização de progressão
-* Controle de desempenho ao longo do tempo
+- Acompanhamento da progressão dos exercícios
+- Histórico de desempenho
+- Consulta das cargas utilizadas ao longo do tempo
 
 ### Relatórios
 
-* Exportação de informações
-* Geração de documentos utilizando QuestPDF
+- Exportação das informações dos treinos
+- Geração de documentos em PDF
 
 ---
 
 ## 🏗️ Arquitetura
 
-O projeto segue uma estrutura em camadas:
+O projeto está organizado em três camadas principais:
 
 ```text
 PagnanFitTraining
@@ -55,62 +53,64 @@ PagnanFitTraining
 ├── PagnanFitTraining.Maui
 │   ├── Views
 │   ├── ViewModels
-│   └── Recursos da aplicação
+│   ├── Services
+│   ├── Resources
+│   └── Configuração da aplicação
 │
 ├── PagnanFitTraining.Core
 │   ├── Models
 │   ├── Interfaces
 │   ├── Services
-│   └── Utils
+│   └── Utilitários
 │
 └── PagnanFitTraining.Data
+    ├── Context
     ├── Repositories
     ├── Seed
-    └── DbContext
+    └── Migrations
 ```
 
 ### Responsabilidades
 
 #### Core
 
-Contém toda a regra de negócio da aplicação:
+Responsável pelas regras de negócio da aplicação.
 
-* Modelos de domínio
-* Interfaces de repositório
-* Serviços
-* Utilitários
+- Modelos de domínio
+- Interfaces
+- Serviços
+- Utilitários
 
 #### Data
 
-Responsável pelo acesso aos dados:
+Responsável pela persistência dos dados.
 
-* Entity Framework Core
-* SQLite
-* Repositórios
-* Seed inicial de exercícios e modelos de treino
+- Entity Framework Core
+- SQLite
+- Repositórios
+- Seed inicial da aplicação
 
 #### Maui
 
-Camada de apresentação:
+Camada responsável pela interface do usuário.
 
-* Páginas
-* Navegação
-* ViewModels
-* Componentes visuais
+- Views
+- ViewModels
+- Navegação
+- Componentes visuais
+- Serviços da aplicação
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-* .NET 10
-* .NET MAUI
-* C#
-* XAML
-* Entity Framework Core
-* SQLite
-* CommunityToolkit.MVVM
-* CommunityToolkit.Maui
-* QuestPDF
+- .NET MAUI
+- C#
+- XAML
+- Entity Framework Core
+- SQLite
+- MVVM
+- Dependency Injection
 
 ---
 
@@ -118,23 +118,27 @@ Camada de apresentação:
 
 ### Exercícios
 
-Cadastro e gerenciamento de exercícios para diferentes grupos musculares.
+Gerenciamento completo dos exercícios utilizados nas fichas de treinamento.
 
-### Modelos de Treino
+### Treinos
 
-Biblioteca de treinos pré-configurados para diversos objetivos.
+Criação, edição e organização de treinos personalizados.
 
 ### Histórico
 
-Registro de sessões realizadas pelo usuário.
+Registro das sessões realizadas para acompanhamento da evolução do usuário.
 
 ### Progressão
 
-Acompanhamento da evolução das cargas utilizadas.
+Visualização do desempenho e evolução das cargas durante os treinos.
 
 ### Cronômetro
 
-Controle de intervalos entre séries.
+Controle dos intervalos de descanso durante a execução dos exercícios.
+
+### Exportação
+
+Geração de documentos em PDF contendo informações dos treinos.
 
 ---
 
@@ -142,9 +146,9 @@ Controle de intervalos entre séries.
 
 ### Pré-requisitos
 
-* Visual Studio 2026 ou superior
-* .NET 10 SDK
-* Workload .NET MAUI instalada
+- Visual Studio 2022 ou superior
+- Workload .NET MAUI instalada
+- .NET SDK compatível com o projeto
 
 ### Clonar o Projeto
 
@@ -164,36 +168,31 @@ dotnet restore
 dotnet build
 ```
 
-Ou abra a solução no Visual Studio e execute em:
+Ou abra a solução no Visual Studio e execute a aplicação em:
 
-* Android
-* Windows
-* iOS
-* MacCatalyst
+- Android
+- Windows
+- iOS
+- MacCatalyst
 
 ---
 
-## 🗄️ Banco de Dados
+## 🗄️ Persistência
 
-O aplicativo utiliza SQLite para armazenamento local.
+A aplicação utiliza **SQLite** como banco de dados local, integrado ao **Entity Framework Core**.
 
-O banco é inicializado automaticamente através do processo de Seed, carregando:
-
-* Exercícios
-* Categorias
-* Modelos de treino
-* Estruturas iniciais da aplicação
+Durante a inicialização, a aplicação realiza o carregamento dos dados iniciais (Seed), disponibilizando exercícios e demais informações necessárias para utilização do sistema.
 
 ---
 
 ## 📈 Roadmap
 
-* [ ] Sincronização em nuvem
-* [ ] Compartilhamento de treinos
-* [ ] Dashboard de evolução
-* [ ] Backup automático
-* [ ] Integração com smartwatches
-* [ ] Sistema de assinaturas
+- [ ] Sincronização em nuvem
+- [ ] Compartilhamento de treinos
+- [ ] Dashboard de evolução
+- [ ] Backup automático
+- [ ] Integração com dispositivos wearables
+- [ ] Novos relatórios
 
 ---
 
@@ -204,10 +203,13 @@ O banco é inicializado automaticamente através do processo de Seed, carregando
 Software Engineer especializado em desenvolvimento .NET, arquitetura de software e aplicações multiplataforma.
 
 LinkedIn:
+
 https://www.linkedin.com/in/felipe-pagnan/
+
 ---
 
 ## 📄 Licença
 
 Este projeto está sob a licença Pagnan.
+
 Sinta-se à vontade para estudar, utilizar e contribuir com melhorias.

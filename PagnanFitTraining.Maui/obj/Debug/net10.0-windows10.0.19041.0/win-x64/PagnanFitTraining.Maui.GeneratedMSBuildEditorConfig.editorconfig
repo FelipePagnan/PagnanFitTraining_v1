@@ -32,7 +32,7 @@ build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v10.0
 build_property.EntryPointFilePath = 
 build_property.RootNamespace = PagnanFitTraining.Maui
-build_property.ProjectDir = D:\Estudos\Projetos\PagnanFitTraining\PagnanFitTraining.Maui\
+build_property.ProjectDir = D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Maui\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.CsWinRTAotExportsEnabled = 
@@ -44,7 +44,7 @@ build_property.CsWinRTUseWindowsUIXamlProjections = false
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/App.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/App.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.App.xaml
 build_metadata.AdditionalFiles.TargetPath = App.xaml
@@ -54,7 +54,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/AppShell.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/AppShell.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.AppShell.xaml
 build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
@@ -64,7 +64,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/MainPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/MainPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.MainPage.xaml
 build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
@@ -74,7 +74,27 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Popups/ConfirmPopup.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Popups/AcoesExercicioPessoalPopup.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Popups.AcoesExercicioPessoalPopup.xaml
+build_metadata.AdditionalFiles.TargetPath = Popups\AcoesExercicioPessoalPopup.xaml
+build_metadata.AdditionalFiles.RelativePath = Popups\AcoesExercicioPessoalPopup.xaml
+build_metadata.AdditionalFiles.Inflator = Runtime
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Popups/AcoesTreinoPopup.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Popups.AcoesTreinoPopup.xaml
+build_metadata.AdditionalFiles.TargetPath = Popups\AcoesTreinoPopup.xaml
+build_metadata.AdditionalFiles.RelativePath = Popups\AcoesTreinoPopup.xaml
+build_metadata.AdditionalFiles.Inflator = Runtime
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Popups/ConfirmPopup.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Popups.ConfirmPopup.xaml
 build_metadata.AdditionalFiles.TargetPath = Popups\ConfirmPopup.xaml
@@ -84,7 +104,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Popups/InfoPopup.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Popups/InfoPopup.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Popups.InfoPopup.xaml
 build_metadata.AdditionalFiles.TargetPath = Popups\InfoPopup.xaml
@@ -94,7 +114,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Resources/Styles/Colors.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Resources/Styles/Colors.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Resources.Styles.Colors.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
@@ -104,7 +124,17 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Resources/Styles/Styles.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Resources/Styles/DesignSystem.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Resources.Styles.DesignSystem.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\DesignSystem.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\DesignSystem.xaml
+build_metadata.AdditionalFiles.Inflator = Runtime
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Resources/Styles/Styles.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Resources.Styles.Styles.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
@@ -114,7 +144,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/ConfiguracoesPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/ConfiguracoesPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.ConfiguracoesPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\ConfiguracoesPage.xaml
@@ -124,7 +154,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/CriarTreinoPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/CriarTreinoPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.CriarTreinoPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\CriarTreinoPage.xaml
@@ -134,7 +164,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/CronometroPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/CronometroPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.CronometroPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\CronometroPage.xaml
@@ -144,7 +174,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/EscolherCategoriaPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/EscolherCategoriaPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.EscolherCategoriaPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\EscolherCategoriaPage.xaml
@@ -154,7 +184,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/EscolherCategoriaTodosPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/EscolherCategoriaTodosPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.EscolherCategoriaTodosPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\EscolherCategoriaTodosPage.xaml
@@ -164,7 +194,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/EscolherModeloPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/EscolherModeloPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.EscolherModeloPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\EscolherModeloPage.xaml
@@ -174,7 +204,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/EscolherNivelPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/EscolherNivelPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.EscolherNivelPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\EscolherNivelPage.xaml
@@ -184,7 +214,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/EscolherObjetivoPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/EscolherObjetivoPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.EscolherObjetivoPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\EscolherObjetivoPage.xaml
@@ -194,7 +224,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/ExecutarTreinoPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/ExecutarTreinoPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.ExecutarTreinoPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\ExecutarTreinoPage.xaml
@@ -204,7 +234,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/HistoricoTreinoPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/HistoricoTreinoPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.HistoricoTreinoPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\HistoricoTreinoPage.xaml
@@ -214,7 +244,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/HomePage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/HomePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.HomePage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\HomePage.xaml
@@ -224,7 +254,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/MeusTreinosPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/MeusTreinosPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.MeusTreinosPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\MeusTreinosPage.xaml
@@ -234,7 +264,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/MeuTreinoDetalhePage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/MeuTreinoDetalhePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.MeuTreinoDetalhePage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\MeuTreinoDetalhePage.xaml
@@ -244,7 +274,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/ModeloTreinoDetalhePage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/ModeloTreinoDetalhePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.ModeloTreinoDetalhePage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\ModeloTreinoDetalhePage.xaml
@@ -254,7 +284,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/PerfilPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/PerfilPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.PerfilPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\PerfilPage.xaml
@@ -264,7 +294,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/ProgressaoExercicioDetalhePage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/ProgressaoExercicioDetalhePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.ProgressaoExercicioDetalhePage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\ProgressaoExercicioDetalhePage.xaml
@@ -274,7 +304,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/ProgressaoPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/ProgressaoPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.ProgressaoPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\ProgressaoPage.xaml
@@ -284,7 +314,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[D:/Estudos/Projetos/PagnanFitTraining/PagnanFitTraining.Maui/Views/SelecionarExercicioPage.xaml]
+[D:/Estudos/Projetos/Em Criacao/PagnanFitTraining_v1/PagnanFitTraining.Maui/Views/SelecionarExercicioPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PagnanFitTraining.Maui.Views.SelecionarExercicioPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\SelecionarExercicioPage.xaml

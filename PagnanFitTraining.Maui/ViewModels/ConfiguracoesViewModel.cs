@@ -35,8 +35,6 @@ public partial class ConfiguracoesViewModel : ObservableObject
     [ObservableProperty]
     private bool estaSalvando;
 
-    // --- Exclusão de perfil ---
-
     [ObservableProperty]
     private bool exibindoConfirmacaoExclusao;
 

@@ -5,16 +5,13 @@ using QuestPDF.Infrastructure;
 
 namespace PagnanFitTraining.Maui.Services;
 
-/// <summary>Gera um PDF simples e legível de um treino, pra visualizar/imprimir/compartilhar.</summary>
 public static class TreinoPdfService
 {
-    /// <summary>Gera o PDF do treino e retorna os bytes prontos para salvar em disco (via FileSaver, por exemplo).</summary>
     public static byte[] GerarPdfBytes(Treino treino)
     {
         return CriarDocumento(treino).GeneratePdf();
     }
 
-    /// <summary>Mantido por compatibilidade: gera o PDF direto num caminho de arquivo.</summary>
     public static void GerarPdf(Treino treino, string caminhoArquivo)
     {
         CriarDocumento(treino).GeneratePdf(caminhoArquivo);

@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
-             xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
+             xmlns:local="clr-namespace:PagnanFitTraining.Maui"
              xmlns:views="clr-namespace:PagnanFitTraining.Maui.Views"
              x:Class="PagnanFitTraining.Maui.Views.EscolherModeloPage"
              x:DataType="vm:EscolherModeloViewModel"
@@ -10,63 +10,83 @@
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Escolher treino"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Escolher treino" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
     <ContentPage.Resources>
 
-        <DataTemplate x:Key="HeaderNivelTemplate" x:DataType="vm:NivelHeaderItem">
-            <Grid ColumnDefinitions="Auto,*,Auto" Padding="4,14,4,4">
-                <Grid.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnGrupoTapped" />
-                </Grid.GestureRecognizers>
+        <DataTemplate x:Key="ChipNivelTemplate" x:DataType="vm:ChipFiltro">
+            <Border Style="{StaticResource ChipBorder}" Margin="0,0,8,8">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnNivelChipTapped" />
+                </Border.GestureRecognizers>
 
+                <Label Text="{Binding Texto}" Style="{StaticResource ChipLabel}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding EhSelecionado}" Value="True">
+                            <Setter Property="TextColor" Value="White" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding EhSelecionado}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                    </DataTrigger>
+                </Border.Triggers>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="HeaderNivelTemplate" x:DataType="vm:SectionHeaderItem">
+            <Grid ColumnDefinitions="*,Auto" Padding="6,16,6,8">
                 <Label Grid.Column="0"
-                       Text="{Binding Icone}"
-                       FontSize="14"
-                       TextColor="#A69AF0"
-                       WidthRequest="20"
-                       VerticalOptions="Center" />
-
-                <Label Grid.Column="1"
                        Text="{Binding Titulo}"
-                       FontSize="14"
-                       FontAttributes="Bold"
-                       TextColor="#A69AF0"
+                       Style="{StaticResource SectionTitle}"
                        VerticalOptions="Center" />
-
-                <Label Grid.Column="2"
-                       Text="{Binding Modelos.Count}"
-                       FontSize="12"
-                       TextColor="#A69AF0"
-                       Opacity="0.7"
-                       VerticalOptions="Center" />
+                <Border Grid.Column="1" Style="{StaticResource CountPill}" VerticalOptions="Center">
+                    <Label Text="{Binding Quantidade}" Style="{StaticResource CountPillLabel}" />
+                </Border>
             </Grid>
         </DataTemplate>
 
-        <DataTemplate x:Key="ItemModeloTemplate" x:DataType="models:ModeloTreino">
-            <Frame BackgroundColor="#2E2E38"
-                   CornerRadius="16"
-                   Padding="20"
-                   HasShadow="False">
-                <VerticalStackLayout Spacing="4">
-                    <Label Text="{Binding Nome}"
-                           FontSize="18"
-                           FontAttributes="Bold"
-                           TextColor="White" />
-                    <Label Text="{Binding FrequenciaSemanal, StringFormat='{0}x por semana'}"
-                           FontSize="14"
-                           TextColor="White"
-                           Opacity="0.7" />
-                </VerticalStackLayout>
-            </Frame>
+        <DataTemplate x:Key="ItemModeloTemplate" x:DataType="vm:ModeloCardItem">
+            <Border Style="{StaticResource CardBorder}" Margin="0,3">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnModeloTapped" />
+                </Border.GestureRecognizers>
+
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border Grid.Column="0"
+                            WidthRequest="46"
+                            HeightRequest="42"
+                            BackgroundColor="{StaticResource AvatarTint}"
+                            Stroke="Transparent"
+                            StrokeThickness="0"
+                            VerticalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Label Text="{Binding Split}"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource AvatarTextForte}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="{Binding Nome}" FontSize="15" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="{Binding Subtitulo}" FontSize="12" TextColor="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="2"
+                           FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.ChevronRight}"
+                           FontSize="24"
+                           TextColor="{StaticResource AccentText}"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
         </DataTemplate>
 
         <views:ModeloTreinoTemplateSelector x:Key="SeletorModelo"
@@ -75,48 +95,51 @@
 
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto,*" Padding="20,20,20,0">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20,20,20,0" MaximumWidthRequest="600" HorizontalOptions="Fill">
 
         <Label Grid.Row="0"
                Text="{Binding Trilha}"
                FontSize="13"
-               TextColor="#A69AF0"
-               Opacity="0.85"
-               Margin="0,0,0,8" />
+               TextColor="{StaticResource AccentText}"
+               Margin="0,0,0,12" />
 
-        <Grid Grid.Row="1">
+        <FlexLayout Grid.Row="1"
+                    BindableLayout.ItemsSource="{Binding Chips}"
+                    BindableLayout.ItemTemplate="{StaticResource ChipNivelTemplate}"
+                    Direction="Row"
+                    Wrap="Wrap"
+                    AlignItems="Start"
+                    IsVisible="{Binding ExibirChips}"
+                    Margin="0,0,0,4" />
+
+        <Grid Grid.Row="2">
 
             <ActivityIndicator IsRunning="{Binding EstaCarregando}"
-                                IsVisible="{Binding EstaCarregando}"
-                                VerticalOptions="Center"
-                                HorizontalOptions="Center" />
+                               IsVisible="{Binding EstaCarregando}"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center" />
 
             <VerticalStackLayout IsVisible="{Binding ListaVazia}"
-                                  VerticalOptions="Center"
-                                  HorizontalOptions="Center"
-                                  Spacing="8"
-                                  Padding="24">
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 Spacing="8"
+                                 Padding="24">
                 <Label Text="Ainda não temos treinos prontos aqui"
                        FontSize="16"
-                       TextColor="Gray"
+                       TextColor="{StaticResource MutedText}"
                        HorizontalOptions="Center" />
                 <Label Text="Novos modelos chegam em breve — ou monte o seu em &quot;Criar treino&quot;"
                        FontSize="14"
-                       TextColor="Gray"
+                       TextColor="{StaticResource MutedText}"
                        HorizontalOptions="Center"
                        HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <CollectionView x:Name="ListaModelos"
-                             ItemsSource="{Binding Itens}"
-                             ItemTemplate="{StaticResource SeletorModelo}"
-                             IsVisible="{Binding TemModelos}"
-                             SelectionMode="Single"
-                             SelectionChanged="OnModeloSelecionado">
-                <CollectionView.ItemsLayout>
-                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="14" />
-                </CollectionView.ItemsLayout>
-            </CollectionView>
+                            ItemsSource="{Binding Itens}"
+                            ItemTemplate="{StaticResource SeletorModelo}"
+                            IsVisible="{Binding TemModelos}"
+                            SelectionMode="None" />
 
         </Grid>
 

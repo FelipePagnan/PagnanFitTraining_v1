@@ -15,9 +15,6 @@ public partial class CriarTreinoPage : ContentPage
 
         Loaded += async (_, _) =>
         {
-            // O evento Loaded pode disparar mais de uma vez (por exemplo, ao voltar da
-            // tela de escolher exercício). Sem essa proteção, o modo de edição recarregaria
-            // o treino do banco de novo, apagando o exercício recém-adicionado em memória.
             if (_jaCarregou)
                 return;
 

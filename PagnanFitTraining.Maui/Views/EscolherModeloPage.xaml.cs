@@ -1,4 +1,3 @@
-using PagnanFitTraining.Core.Models;
 using PagnanFitTraining.Maui.ViewModels;
 
 namespace PagnanFitTraining.Maui.Views;
@@ -16,20 +15,15 @@ public partial class EscolherModeloPage : ContentPage
         Loaded += async (_, _) => await _viewModel.CarregarAsync();
     }
 
-    private async void OnModeloSelecionado(object? sender, SelectionChangedEventArgs e)
+    private async void OnModeloTapped(object? sender, TappedEventArgs e)
     {
-        if (e.CurrentSelection.FirstOrDefault() is not ModeloTreino modelo)
-            return;
-
-        // Limpa a seleção para o usuário poder clicar de novo no mesmo item depois
-        ListaModelos.SelectedItem = null;
-
-        await _viewModel.SelecionarModeloAsync(modelo);
+        if (sender is Element { BindingContext: ModeloCardItem item })
+            await _viewModel.SelecionarModeloAsync(item.Modelo);
     }
 
-    private void OnGrupoTapped(object? sender, TappedEventArgs e)
+    private void OnNivelChipTapped(object? sender, TappedEventArgs e)
     {
-        if (sender is Element { BindingContext: NivelHeaderItem grupo })
-            _viewModel.AlternarGrupo(grupo);
+        if (sender is Element { BindingContext: ChipFiltro chip })
+            _viewModel.SelecionarNivelCommand.Execute(chip);
     }
 }

@@ -1,8 +1,5 @@
 namespace PagnanFitTraining.Core.Models;
 
-/// <summary>
-/// Treino de fato pertencente a um usuário — criado do zero ou copiado de um ModeloTreino.
-/// </summary>
 public class Treino
 {
     public int Id { get; set; }
@@ -13,7 +10,6 @@ public class Treino
     public int FrequenciaSemanal { get; set; }
     public bool EhFavorito { get; set; } = false;
 
-    /// <summary>Id do ModeloTreino de origem, se este treino veio de um modelo pronto.</summary>
     public int? ModeloTreinoOrigemId { get; set; }
 
     public DateTime CriadoEm { get; set; } = DateTime.UtcNow;

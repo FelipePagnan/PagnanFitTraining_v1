@@ -5,13 +5,11 @@ using PagnanFitTraining.Core.Models;
 
 namespace PagnanFitTraining.Maui.ViewModels;
 
-/// <summary>Uma linha do histórico de progressão, já formatada pra exibição.</summary>
 public class ItemProgressaoViewModel
 {
     public string DataTexto { get; }
     public string CargaRepsTexto { get; }
 
-    /// <summary>Se esse ponto foi um recorde pessoal na época em que foi registrado.</summary>
     public bool EhRecorde { get; }
 
     public ItemProgressaoViewModel(PontoProgressao ponto, bool ehRecorde)
@@ -44,16 +42,21 @@ public partial class ProgressaoExercicioDetalheViewModel : ObservableObject
     public bool NaoEstaCarregando => !EstaCarregando;
 
     [ObservableProperty]
-    private string resumoEvolucao = string.Empty;
-
-    [ObservableProperty]
     private bool temResumo;
 
     [ObservableProperty]
-    private string recordeAtualTexto = string.Empty;
+    private string evolucaoTexto = string.Empty;
 
     [ObservableProperty]
     private bool temRecorde;
+
+    [ObservableProperty]
+    private string recordeValorTexto = string.Empty;
+
+    [ObservableProperty]
+    private bool temGrafico;
+
+    public List<(double Valor, bool EhRecorde)> PontosGrafico { get; } = new();
 
     public ObservableCollection<ItemProgressaoViewModel> Itens { get; } = new();
 
@@ -70,18 +73,17 @@ public partial class ProgressaoExercicioDetalheViewModel : ObservableObject
         var usuario = await _sessaoUsuarioService.ObterUsuarioAtualAsync();
 
         Itens.Clear();
+        PontosGrafico.Clear();
         TemResumo = false;
         TemRecorde = false;
+        TemGrafico = false;
 
         if (usuario is not null)
         {
-            // Vem escapado da rota (query string) — desfaz antes de usar.
             NomeExercicio = Uri.UnescapeDataString(NomeExercicio ?? string.Empty);
 
             var pontos = await _sessaoRepository.ObterProgressaoAsync(usuario.Id, ExercicioId);
 
-            // Marca cada ponto como recorde ou não, acompanhando o máximo acumulado
-            // até aquele momento — mostra a evolução dos recordes ao longo do tempo.
             decimal? recordeAcumulado = null;
             foreach (var ponto in pontos)
             {
@@ -90,11 +92,14 @@ public partial class ProgressaoExercicioDetalheViewModel : ObservableObject
                     recordeAcumulado = ponto.Carga;
 
                 Itens.Add(new ItemProgressaoViewModel(ponto, ehRecorde));
+
+                if (ponto.Carga.HasValue)
+                    PontosGrafico.Add(((double)ponto.Carga.Value, ehRecorde));
             }
 
             if (recordeAcumulado.HasValue)
             {
-                RecordeAtualTexto = $"🏆 Recorde atual: {recordeAcumulado:0.##} kg";
+                RecordeValorTexto = $"{recordeAcumulado:0.##} kg";
                 TemRecorde = true;
             }
 
@@ -106,9 +111,11 @@ public partial class ProgressaoExercicioDetalheViewModel : ObservableObject
                 var diferenca = ultima - primeira;
                 var sinal = diferenca > 0 ? "+" : "";
 
-                ResumoEvolucao = $"Primeira vez: {primeira:0.##} kg  →  Mais recente: {ultima:0.##} kg  ({sinal}{diferenca:0.##} kg)";
+                EvolucaoTexto = $"{sinal}{diferenca:0.##} kg";
                 TemResumo = true;
             }
+
+            TemGrafico = PontosGrafico.Count >= 2;
         }
 
         EstaCarregando = false;

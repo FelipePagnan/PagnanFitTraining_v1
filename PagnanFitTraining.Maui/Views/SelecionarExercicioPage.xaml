@@ -2,65 +2,118 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:local="clr-namespace:PagnanFitTraining.Maui"
              xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
              xmlns:views="clr-namespace:PagnanFitTraining.Maui.Views"
+             xmlns:controls="clr-namespace:PagnanFitTraining.Maui.Controls"
              x:Class="PagnanFitTraining.Maui.Views.SelecionarExercicioPage"
+             x:Name="Pagina"
              x:DataType="vm:SelecionarExercicioViewModel"
              Title="Escolher exercício">
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Escolher exercício"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Escolher exercício" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
     <ContentPage.Resources>
 
-        <DataTemplate x:Key="HeaderTemplate" x:DataType="vm:GrupoHeaderItem">
-            <Grid ColumnDefinitions="Auto,*,Auto" Padding="4,14,4,4">
-                <Grid.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnGrupoTapped" />
-                </Grid.GestureRecognizers>
+        <DataTemplate x:Key="ChipTemplate" x:DataType="vm:ChipFiltro">
+            <Border Style="{StaticResource ChipBorder}" Margin="0,0,8,8">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnChipTapped" />
+                </Border.GestureRecognizers>
 
+                <Label Text="{Binding Texto}" Style="{StaticResource ChipLabel}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding EhSelecionado}" Value="True">
+                            <Setter Property="TextColor" Value="White" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding EhSelecionado}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                    </DataTrigger>
+                </Border.Triggers>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="HeaderTemplate" x:DataType="vm:SectionHeaderItem">
+            <Grid ColumnDefinitions="*,Auto" Padding="6,16,6,8">
                 <Label Grid.Column="0"
-                       Text="{Binding Icone}"
-                       FontSize="14"
-                       TextColor="#A69AF0"
-                       WidthRequest="20"
+                       Text="{Binding Titulo}"
+                       Style="{StaticResource SectionTitle}"
                        VerticalOptions="Center" />
 
-                <Label Grid.Column="1"
-                       Text="{Binding NomeGrupo}"
-                       FontSize="14"
-                       FontAttributes="Bold"
-                       TextColor="#A69AF0"
-                       VerticalOptions="Center" />
-
-                <Label Grid.Column="2"
-                       Text="{Binding Exercicios.Count}"
-                       FontSize="12"
-                       TextColor="#A69AF0"
-                       Opacity="0.7"
-                       VerticalOptions="Center" />
+                <Border Grid.Column="1" Style="{StaticResource CountPill}" VerticalOptions="Center">
+                    <Label Text="{Binding Quantidade}" Style="{StaticResource CountPillLabel}" />
+                </Border>
             </Grid>
         </DataTemplate>
 
         <DataTemplate x:Key="ItemTemplate" x:DataType="models:Exercicio">
-            <Frame BackgroundColor="#2E2E38"
-                   CornerRadius="12"
-                   Padding="14"
-                   HasShadow="False"
-                   Margin="0,2">
-                <Label Text="{Binding Nome}"
-                       FontSize="15"
-                       TextColor="White" />
-            </Frame>
+            <Border Style="{StaticResource CardBorder}" Margin="0,3">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnExercicioTapped" />
+                </Border.GestureRecognizers>
+
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <controls:AvatarView Grid.Column="0"
+                                         Texto="{Binding GrupoMuscular}"
+                                         Destaque="{Binding EhPersonalizado}"
+                                         VerticalOptions="Center" />
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="{Binding Nome}" FontSize="15" TextColor="White" />
+
+                        <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="8">
+                            <Label Grid.Column="0"
+                                   Text="{Binding GrupoMuscular}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource MutedText}"
+                                   VerticalOptions="Center" />
+
+                            <controls:SeloView Grid.Column="1"
+                                               Texto="Pessoal"
+                                               IsVisible="{Binding EhPersonalizado}"
+                                               VerticalOptions="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="2"
+                           FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Add}"
+                           FontSize="20"
+                           TextColor="{StaticResource Primary}"
+                           VerticalOptions="Center">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding EhPersonalizado}" Value="True">
+                                <Setter Property="IsVisible" Value="False" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+
+                    <Button Grid.Column="2"
+                            FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.MoreHoriz}"
+                            FontSize="22"
+                            TextColor="{StaticResource AccentText}"
+                            BackgroundColor="Transparent"
+                            BorderWidth="0"
+                            Padding="0"
+                            VerticalOptions="Center"
+                            IsVisible="{Binding EhPersonalizado}"
+                            Clicked="OnAcoesPessoalClicked" />
+                </Grid>
+
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding EhPersonalizado}" Value="True">
+                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                        <Setter Property="StrokeThickness" Value="1" />
+                    </DataTrigger>
+                </Border.Triggers>
+            </Border>
         </DataTemplate>
 
         <views:ExercicioTemplateSelector x:Key="Seletor"
@@ -69,25 +122,48 @@
 
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto,*" Padding="20">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20,20,20,0">
 
-        <Entry Grid.Row="0"
-               Placeholder="Buscar por nome ou grupo muscular"
-               Text="{Binding Filtro}"
-               Margin="0,0,0,12" />
+        <Border Grid.Row="0" Style="{StaticResource SearchField}" Margin="0,0,0,14">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                <Label Grid.Column="0"
+                       FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Search}"
+                       FontSize="15"
+                       TextColor="{StaticResource MutedText}"
+                       VerticalOptions="Center" />
+                <Entry Grid.Column="1"
+                       Placeholder="Buscar exercício"
+                       Text="{Binding Filtro}"
+                       BackgroundColor="Transparent" />
+            </Grid>
+        </Border>
 
-        <ActivityIndicator Grid.Row="1"
-                            IsRunning="{Binding EstaCarregando}"
-                            IsVisible="{Binding EstaCarregando}"
-                            VerticalOptions="Center"
-                            HorizontalOptions="Center" />
+        <FlexLayout Grid.Row="1"
+                    BindableLayout.ItemsSource="{Binding Chips}"
+                    BindableLayout.ItemTemplate="{StaticResource ChipTemplate}"
+                    Direction="Row"
+                    Wrap="Wrap"
+                    AlignItems="Start"
+                    Margin="0,0,0,4" />
 
-        <CollectionView Grid.Row="1"
-                         x:Name="ListaExercicios"
-                         ItemsSource="{Binding Itens}"
-                         ItemTemplate="{StaticResource Seletor}"
-                         SelectionMode="Single"
-                         SelectionChanged="OnExercicioSelecionado" />
+        <Grid Grid.Row="2">
+            <ActivityIndicator IsRunning="{Binding EstaCarregando}"
+                               IsVisible="{Binding EstaCarregando}"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center" />
+
+            <CollectionView x:Name="ListaExercicios"
+                            ItemsSource="{Binding Itens}"
+                            ItemTemplate="{StaticResource Seletor}"
+                            SelectionMode="None" />
+
+            <Button Style="{StaticResource Fab}"
+                    FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Add}"
+                    Clicked="OnAdicionarExercicioClicked"
+                    HorizontalOptions="End"
+                    VerticalOptions="End"
+                    Margin="0,0,4,20" />
+        </Grid>
 
     </Grid>
 

@@ -79,8 +79,6 @@ public partial class CriarTreinoViewModel : ObservableObject, IRecipient<Exercic
     private readonly ITreinoRepository _treinoRepository;
     private readonly ISessaoUsuarioService _sessaoUsuarioService;
 
-    // Se controlando via query string ("TreinoId=5"), estamos editando um treino existente.
-    // Se ninguém passar nada, o valor fica 0 e é modo de criação.
     [ObservableProperty]
     private int treinoId;
 
@@ -104,8 +102,6 @@ public partial class CriarTreinoViewModel : ObservableObject, IRecipient<Exercic
     [ObservableProperty]
     private bool estaCarregando;
 
-    // Evita que a regeneração automática dos dias (disparada ao mudar a frequência)
-    // apague os dados enquanto ainda estamos carregando um treino existente para edição.
     private bool _carregandoDados;
 
     public CriarTreinoViewModel(ITreinoRepository treinoRepository, ISessaoUsuarioService sessaoUsuarioService)
@@ -122,14 +118,12 @@ public partial class CriarTreinoViewModel : ObservableObject, IRecipient<Exercic
             GerarDias();
     }
 
-    /// <summary>Chamado ao abrir a tela em modo de criação (sem TreinoId).</summary>
     public void PrepararNovo()
     {
         if (Dias.Count == 0)
             GerarDias();
     }
 
-    /// <summary>Chamado ao abrir a tela em modo de edição (com TreinoId na rota).</summary>
     public async Task CarregarParaEdicaoAsync()
     {
         EstaCarregando = true;
@@ -167,10 +161,6 @@ public partial class CriarTreinoViewModel : ObservableObject, IRecipient<Exercic
         EstaCarregando = false;
     }
 
-    /// <summary>
-    /// Recalcula a lista de dias com base na frequência, mas preserva o nome e os
-    /// exercícios já preenchidos nos dias que continuam existindo (mesma letra).
-    /// </summary>
     private void GerarDias()
     {
         var letras = TreinoFactory.SugerirLetrasPorFrequencia(FrequenciaSemanal);
@@ -286,15 +276,6 @@ public partial class CriarTreinoViewModel : ObservableObject, IRecipient<Exercic
         catch (Exception ex)
         {
             EstaSalvando = false;
-
-            // Registra num arquivo próprio (não depende do capturador global,
-            // que não estava pegando esse erro) e mostra na tela imediatamente.
-            try
-            {
-                var path = Path.Combine(FileSystem.AppDataDirectory, "erro_salvar_treino.txt");
-                File.WriteAllText(path, $"[{DateTime.Now}]{Environment.NewLine}{ex}");
-            }
-            catch { /* se nem isso funcionar, segue só com o alerta na tela */ }
 
             await Shell.Current.MostrarInfoAsync(
                 "Erro ao salvar",

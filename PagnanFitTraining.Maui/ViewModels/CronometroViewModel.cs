@@ -41,7 +41,6 @@ public partial class CronometroViewModel : ObservableObject
         }
         catch (TaskCanceledException)
         {
-            // Encerrado junto com a tela — sem problema.
         }
     }
 
@@ -58,7 +57,6 @@ public partial class CronometroViewModel : ObservableObject
         SegundosDecorridos = 0;
     }
 
-    /// <summary>Chamado quando a página é fechada, pra parar o laço de contagem em segundo plano.</summary>
     public void PararLoop()
     {
         _cts?.Cancel();

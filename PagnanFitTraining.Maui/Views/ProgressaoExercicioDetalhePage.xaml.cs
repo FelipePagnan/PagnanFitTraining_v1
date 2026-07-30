@@ -1,3 +1,4 @@
+using PagnanFitTraining.Maui.Controls;
 using PagnanFitTraining.Maui.ViewModels;
 
 namespace PagnanFitTraining.Maui.Views;
@@ -20,6 +21,12 @@ public partial class ProgressaoExercicioDetalhePage : ContentPage
 
             _jaCarregou = true;
             await _viewModel.CarregarAsync();
+
+            if (_viewModel.TemGrafico)
+            {
+                GraficoView.Drawable = new GraficoLinhaDrawable(_viewModel.PontosGrafico);
+                GraficoView.Invalidate();
+            }
         };
     }
 }

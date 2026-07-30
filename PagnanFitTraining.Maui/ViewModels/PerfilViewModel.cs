@@ -13,7 +13,6 @@ public partial class PerfilViewModel : ObservableObject
     private readonly IUsuarioRepository _usuarioRepository;
     private readonly ISessaoUsuarioService _sessaoUsuarioService;
 
-    /// <summary>Perfis já cadastrados neste dispositivo (no máximo <see cref="Usuario.LimitePerfis"/>).</summary>
     public ObservableCollection<Usuario> Perfis { get; } = new();
 
     [ObservableProperty]
@@ -26,14 +25,12 @@ public partial class PerfilViewModel : ObservableObject
     public bool TemPerfis => TotalPerfis > 0;
     public bool LimiteDePerfilAtingido => !PodeAdicionarPerfil;
 
-    /// <summary>true = mostrando a lista de perfis; false = mostrando o formulário de criação.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ExibindoFormularioCriacao))]
     private bool exibindoLista = true;
 
     public bool ExibindoFormularioCriacao => !ExibindoLista;
 
-    /// <summary>Perfil que o usuário tocou, aguardando confirmação de PIN.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PedindoPin))]
     private Usuario? perfilParaLogin;
@@ -48,8 +45,6 @@ public partial class PerfilViewModel : ObservableObject
     private string mensagemErroLogin = string.Empty;
 
     public bool TemErroLogin => !string.IsNullOrEmpty(MensagemErroLogin);
-
-    // --- Formulário de criação de perfil ---
 
     [ObservableProperty]
     private string nome = string.Empty;
@@ -75,11 +70,6 @@ public partial class PerfilViewModel : ObservableObject
         _sessaoUsuarioService = sessaoUsuarioService;
     }
 
-    /// <summary>
-    /// Chamado quando a tela aparece. Se já existe uma sessão ativa válida, pula
-    /// direto para a Home. Caso contrário, carrega os perfis existentes pra seleção
-    /// (ou mostra o formulário de criação, se ainda não existir nenhum perfil).
-    /// </summary>
     public async Task VerificarUsuarioExistenteAsync()
     {
         EstaCarregando = true;
@@ -108,7 +98,6 @@ public partial class PerfilViewModel : ObservableObject
 
         TotalPerfis = Perfis.Count;
 
-        // Sem nenhum perfil ainda: vai direto pro formulário de criação (primeiro uso do app).
         ExibindoLista = TotalPerfis > 0;
     }
 
@@ -172,7 +161,6 @@ public partial class PerfilViewModel : ObservableObject
     [RelayCommand]
     private void CancelarCriacao()
     {
-        // Só permite voltar pra lista se já existir pelo menos um perfil.
         if (TemPerfis)
             ExibindoLista = true;
     }
@@ -220,7 +208,6 @@ public partial class PerfilViewModel : ObservableObject
             return;
         }
 
-        // Loga automaticamente no perfil recém-criado.
         await _sessaoUsuarioService.DefinirUsuarioAtualAsync(usuario.Id);
 
         EstaCarregando = false;

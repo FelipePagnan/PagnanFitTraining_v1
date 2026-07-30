@@ -23,14 +23,18 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Usuario -> Treinos
         modelBuilder.Entity<Usuario>()
             .HasMany(u => u.Treinos)
             .WithOne(t => t.Usuario)
             .HasForeignKey(t => t.UsuarioId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // ModeloTreino -> ModeloTreinoDia -> ModeloTreinoExercicio
+        modelBuilder.Entity<Exercicio>()
+            .HasOne<Usuario>()
+            .WithMany()
+            .HasForeignKey(e => e.UsuarioId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         modelBuilder.Entity<ModeloTreino>()
             .HasMany(m => m.Dias)
             .WithOne(d => d.ModeloTreino)
@@ -47,9 +51,8 @@ public class AppDbContext : DbContext
             .HasOne(e => e.Exercicio)
             .WithMany()
             .HasForeignKey(e => e.ExercicioId)
-            .OnDelete(DeleteBehavior.Restrict); // nunca apaga o catálogo fixo em cascata
+            .OnDelete(DeleteBehavior.Restrict);
 
-        // Treino -> TreinoDia -> TreinoExercicio
         modelBuilder.Entity<Treino>()
             .HasMany(t => t.Dias)
             .WithOne(d => d.Treino)
@@ -68,7 +71,6 @@ public class AppDbContext : DbContext
             .HasForeignKey(e => e.ExercicioId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // SessaoTreino -> SessaoExercicio
         modelBuilder.Entity<SessaoTreino>()
             .HasMany(s => s.Exercicios)
             .WithOne(e => e.SessaoTreino)

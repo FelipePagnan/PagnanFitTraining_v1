@@ -2,113 +2,104 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:local="clr-namespace:PagnanFitTraining.Maui"
+             xmlns:controls="clr-namespace:PagnanFitTraining.Maui.Controls"
              x:Class="PagnanFitTraining.Maui.Views.HomePage"
              x:DataType="vm:HomeViewModel"
              Title="Pagnan Fit Training">
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Pagnan Fit Training"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Pagnan Fit Training" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
     <ScrollView>
-        <VerticalStackLayout Padding="24" Spacing="20">
+        <VerticalStackLayout Padding="24"
+                             Spacing="16"
+                             MaximumWidthRequest="520"
+                             HorizontalOptions="Fill">
 
-            <Label Text="{Binding NomeUsuario, StringFormat='Olá, {0} 👋'}"
-                   FontSize="26"
-                   FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="14" Margin="0,4,0,8">
+                <controls:AvatarView Texto="{Binding NomeUsuario}" VerticalOptions="Center" />
+                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="{Binding NomeUsuario, StringFormat='Olá, {0}'}"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               VerticalOptions="Center" />
+                        <Label FontFamily="MaterialSymbols"
+                               Text="{x:Static local:AppIcons.WavingHand}"
+                               FontSize="22"
+                               TextColor="#F5C33B"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Label Text="O que você quer fazer hoje?"
+                           FontSize="14"
+                           TextColor="{StaticResource MutedText}" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
 
-            <Label Text="O que você quer fazer hoje?"
-                   FontSize="16"
-                   TextColor="Gray"
-                   Margin="0,0,0,12" />
-
-            <!-- Card: Usar treino montado -->
-            <Frame BackgroundColor="{StaticResource Primary}"
-                   CornerRadius="16"
-                   Padding="20"
-                   HasShadow="False">
-                <Frame.GestureRecognizers>
+            <Border Style="{StaticResource MenuCard}" BackgroundColor="{StaticResource Primary}">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding AbrirUsarTreinoMontadoCommand}" />
-                </Frame.GestureRecognizers>
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="📋 Usar treino montado"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           TextColor="White" />
-                    <Label Text="Escolha um modelo pronto: ABC, ABCD e outros"
-                           FontSize="14"
-                           TextColor="White"
-                           Opacity="0.9" />
-                </VerticalStackLayout>
-            </Frame>
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Assignment}" TextColor="White" FontSize="26" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="Usar treino montado" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Escolha um modelo pronto: ABC, ABCD e outros"
+                               FontSize="13" TextColor="White" Opacity="0.9" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.ChevronRight}" FontSize="26" TextColor="White" VerticalOptions="Center" />
+                </Grid>
+            </Border>
 
-            <!-- Card: Criar treino -->
-            <Frame BackgroundColor="{StaticResource CardBackground}"
-                   CornerRadius="16"
-                   Padding="20"
-                   HasShadow="False">
-                <Frame.GestureRecognizers>
+            <Border Style="{StaticResource MenuCard}">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding AbrirCriarTreinoCommand}" />
-                </Frame.GestureRecognizers>
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="➕ Criar treino"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           TextColor="White" />
-                    <Label Text="Monte seu treino do zero, exercício por exercício"
-                           FontSize="14"
-                           TextColor="White"
-                           Opacity="0.7" />
-                </VerticalStackLayout>
-            </Frame>
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Add}" TextColor="{StaticResource AccentText}" FontSize="26" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="Criar treino" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Monte seu treino do zero, exercício por exercício"
+                               FontSize="13" TextColor="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.ChevronRight}" FontSize="26" TextColor="{StaticResource AccentText}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
 
-            <!-- Card: Meus treinos -->
-            <Frame BackgroundColor="{StaticResource CardBackground}"
-                   CornerRadius="16"
-                   Padding="20"
-                   HasShadow="False">
-                <Frame.GestureRecognizers>
+            <Border Style="{StaticResource MenuCard}">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding AbrirMeusTreinosCommand}" />
-                </Frame.GestureRecognizers>
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="📁 Meus treinos"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           TextColor="White" />
-                    <Label Text="Veja os treinos que você já salvou"
-                           FontSize="14"
-                           TextColor="White"
-                           Opacity="0.7" />
-                </VerticalStackLayout>
-            </Frame>
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Folder}" TextColor="{StaticResource AccentText}" FontSize="26" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="Meus treinos" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Veja os treinos que você já salvou"
+                               FontSize="13" TextColor="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.ChevronRight}" FontSize="26" TextColor="{StaticResource AccentText}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
 
-            <!-- Card: Progressão -->
-            <Frame BackgroundColor="{StaticResource CardBackground}"
-                   CornerRadius="16"
-                   Padding="20"
-                   HasShadow="False">
-                <Frame.GestureRecognizers>
+            <Border Style="{StaticResource MenuCard}">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding AbrirProgressaoCommand}" />
-                </Frame.GestureRecognizers>
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="📈 Progressão"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           TextColor="White" />
-                    <Label Text="Veja a evolução de carga nos seus exercícios"
-                           FontSize="14"
-                           TextColor="White"
-                           Opacity="0.7" />
-                </VerticalStackLayout>
-            </Frame>
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.TrendingUp}" TextColor="{StaticResource AccentText}" FontSize="26" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="Progressão" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Veja a evolução de carga nos seus exercícios"
+                               FontSize="13" TextColor="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.ChevronRight}" FontSize="26" TextColor="{StaticResource AccentText}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
 
         </VerticalStackLayout>
     </ScrollView>
