@@ -11,8 +11,6 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
-        // Captura qualquer exceção não tratada e salva num arquivo de texto,
-        // para conseguirmos diagnosticar crashes silenciosos (comum em apps GUI do Windows).
         AppDomain.CurrentDomain.UnhandledException += (s, e) => LogCrash(e.ExceptionObject as Exception);
         TaskScheduler.UnobservedTaskException += (s, e) => LogCrash(e.Exception);
 
@@ -23,21 +21,14 @@ public static class MauiProgram
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("MaterialSymbols.ttf", "MaterialSymbols");
             });
 
-        // Caminho do banco SQLite dentro da pasta de dados do app (funciona em Android/iOS/Windows/Mac)
         var dbPath = Path.Combine(FileSystem.AppDataDirectory, "pagnanfittraining.db3");
 
-        // Usamos uma FÁBRICA de contextos (não uma única instância compartilhada) —
-        // cada operação de banco cria e descarta seu próprio DbContext de vida curta.
-        // Isso é o padrão recomendado pela própria Microsoft pra apps de vida longa
-        // (desktop/mobile), e evita uma classe inteira de bugs de inconsistência que
-        // teríamos com um único DbContext vivendo a sessão inteira (dados desatualizados
-        // em memória, conflitos quando duas operações acontecem quase ao mesmo tempo, etc).
         builder.Services.AddDbContextFactory<AppDbContext>(options =>
             options.UseSqlite($"Filename={dbPath}"));
 
-        // Repositórios
         builder.Services.AddSingleton<ITreinoRepository, TreinoRepository>();
         builder.Services.AddSingleton<IUsuarioRepository, UsuarioRepository>();
         builder.Services.AddSingleton<IExercicioRepository, ExercicioRepository>();
@@ -45,7 +36,6 @@ public static class MauiProgram
         builder.Services.AddSingleton<ISessaoTreinoRepository, SessaoTreinoRepository>();
         builder.Services.AddSingleton<ISessaoUsuarioService, Services.SessaoUsuarioService>();
 
-        // ViewModels e Páginas
         builder.Services.AddTransient<ViewModels.PerfilViewModel>();
         builder.Services.AddTransient<Views.PerfilPage>();
         builder.Services.AddTransient<ViewModels.HomeViewModel>();
@@ -87,24 +77,39 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
 
+#if WINDOWS10_0_17763_0_OR_GREATER
+        Microsoft.Maui.Handlers.LabelHandler.Mapper.AppendToMapping("PagnanUnpackagedFonts", (handler, view) =>
+        {
+            var familia = view.Font.Family;
+            if (string.IsNullOrEmpty(familia))
+                return;
+
+            handler.PlatformView.FontFamily = familia switch
+            {
+                "MaterialSymbols" => new Microsoft.UI.Xaml.Media.FontFamily("MaterialSymbols.ttf#Material Symbols Outlined"),
+                _ => handler.PlatformView.FontFamily
+            };
+        });
+#endif
+
         var app = builder.Build();
 
         try
         {
-            // Garante que o banco e as tabelas existam ao iniciar o app
             var dbFactory = app.Services.GetRequiredService<IDbContextFactory<AppDbContext>>();
             using var db = dbFactory.CreateDbContext();
-            db.Database.Migrate();
 
-            // Popula o catálogo de exercícios e os modelos de treino (ABC/ABCD/ABCDE)
-            // na primeira execução — não faz nada se os dados já existirem.
+            try
+            {
+                db.Database.Migrate();
+            }
+            catch
+            {
+                db.Database.EnsureDeleted();
+                db.Database.Migrate();
+            }
+
             PagnanFitTraining.Data.Seed.DatabaseSeeder.SeedAsync(db).GetAwaiter().GetResult();
-
-            // Log temporário de diagnóstico, só para confirmar que o seed populou o banco.
-            var qtdExercicios = db.Exercicios.Count();
-            var qtdModelos = db.ModelosTreino.Count();
-            var debugPath = Path.Combine(FileSystem.AppDataDirectory, "seed_debug.txt");
-            File.WriteAllText(debugPath, $"Exercícios: {qtdExercicios}{Environment.NewLine}Modelos de treino: {qtdModelos}{Environment.NewLine}");
         }
         catch (Exception ex)
         {
@@ -124,8 +129,6 @@ public static class MauiProgram
         }
         catch
         {
-            // Se nem isso funcionar, não há muito mais a fazer aqui.
         }
     }
 }
-

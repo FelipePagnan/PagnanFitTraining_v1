@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using PagnanFitTraining.Maui;
 using PagnanFitTraining.Core.Models;
 
 namespace PagnanFitTraining.Maui.ViewModels;
@@ -19,10 +20,10 @@ public partial class EscolherObjetivoViewModel : ObservableObject
 
     public List<OpcaoEscolha> Opcoes { get; } = new()
     {
-        new("Hipertrofia", "💪", nameof(ObjetivoTreino.Hipertrofia)),
-        new("Força", "🏋️", nameof(ObjetivoTreino.Forca)),
-        new("Resistência Muscular", "🔁", nameof(ObjetivoTreino.ResistenciaMuscular)),
-        new("Emagrecimento", "⚡", nameof(ObjetivoTreino.Emagrecimento)),
+        new("Hipertrofia", AppIcons.FitnessCenter, nameof(ObjetivoTreino.Hipertrofia)),
+        new("Força", AppIcons.SportsGymnastics, nameof(ObjetivoTreino.Forca)),
+        new("Resistência Muscular", AppIcons.Repeat, nameof(ObjetivoTreino.ResistenciaMuscular)),
+        new("Emagrecimento", AppIcons.Bolt, nameof(ObjetivoTreino.Emagrecimento)),
     };
 
     public async Task SelecionarAsync(OpcaoEscolha opcao)

@@ -12,9 +12,6 @@ public partial class PerfilPage : ContentPage
         _viewModel = viewModel;
         BindingContext = viewModel;
 
-        // Usamos o evento Loaded (não OnAppearing) porque no Windows a navegação
-        // disparada cedo demais, durante o próprio carregamento da página, pode
-        // derrubar o app com um crash nativo silencioso no WinUI.
         Loaded += async (_, _) => await _viewModel.VerificarUsuarioExistenteAsync();
     }
 }

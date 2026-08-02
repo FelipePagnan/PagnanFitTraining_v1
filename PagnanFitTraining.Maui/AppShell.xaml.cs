@@ -27,11 +27,6 @@ public partial class AppShell : Shell
 
 	private async void OnInicioClicked(object? sender, EventArgs e)
 	{
-		// O único cronômetro que seria PERDIDO ao voltar pro início é o de
-		// descanso da tela "Executar treino": essa página é empilhada (não é
-		// uma aba fixa), então sai de memória ao navegarmos pra Início.
-		// O Cronômetro dedicado (aba fixa) continua rodando em segundo plano
-		// normalmente, então não precisa de nenhum aviso.
 		if (Shell.Current.CurrentPage is Views.ExecutarTreinoPage &&
 			Shell.Current.CurrentPage.BindingContext is ViewModels.ExecutarTreinoViewModel execViewModel &&
 			execViewModel.TimerAtivo)
@@ -45,11 +40,6 @@ public partial class AppShell : Shell
 			if (!continuar)
 				return;
 		}
-
-		// GoToAsync sozinho às vezes não reseta a pilha quando já estamos
-		// "dentro" da seção Início com páginas empilhadas por cima (ex: veio
-		// de Criar Treino ou Selecionar Exercício) — por isso garantimos o
-		// reset explicitamente também com PopToRootAsync.
 		await Shell.Current.GoToAsync("//MainPage");
 		await Shell.Current.Navigation.PopToRootAsync();
 	}

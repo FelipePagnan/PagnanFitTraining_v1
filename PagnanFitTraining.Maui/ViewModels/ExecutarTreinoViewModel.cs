@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
-using System.Linq;
 using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -10,7 +9,6 @@ using PagnanFitTraining.Maui.Popups;
 
 namespace PagnanFitTraining.Maui.ViewModels;
 
-/// <summary>Um exercício dentro da execução do treino de hoje.</summary>
 public partial class ItemExecucaoViewModel : ObservableObject
 {
     public int SessaoExercicioId { get; }
@@ -40,7 +38,6 @@ public partial class ItemExecucaoViewModel : ObservableObject
             ?? sessaoExercicio.TreinoExercicio.Repeticoes.ToString();
     }
 
-    /// <summary>Repetições: só dígitos, nada de letras, vírgulas ou outros símbolos.</summary>
     partial void OnRepeticoesTextoChanged(string value)
     {
         var filtrado = new string(value.Where(char.IsDigit).ToArray());
@@ -48,10 +45,6 @@ public partial class ItemExecucaoViewModel : ObservableObject
             RepeticoesTexto = filtrado;
     }
 
-    /// <summary>
-    /// Carga: dígitos e no máximo um separador decimal (aceita "," ou "." digitado,
-    /// mas sempre normaliza pra "." — ex: "12,5" e "12.5" viram "12.5").
-    /// </summary>
     partial void OnCargaTextoChanged(string value)
     {
         var filtrado = FiltrarCarga(value);
@@ -87,8 +80,6 @@ public partial class ExecutarTreinoViewModel : ObservableObject
     private readonly ISessaoTreinoRepository _sessaoRepository;
     private readonly ISessaoUsuarioService _sessaoUsuarioService;
 
-    // Usado pra "cancelar" o cronômetro em andamento quando o usuário para o
-    // descanso ou marca outro exercício antes de parar o anterior.
     private CancellationTokenSource? _timerCancelamento;
 
     [ObservableProperty]
@@ -140,7 +131,6 @@ public partial class ExecutarTreinoViewModel : ObservableObject
         EstaCarregando = false;
     }
 
-    /// <summary>Chamado sempre que o usuário marca/desmarca um exercício ou edita carga/reps.</summary>
     public async Task SalvarItemAsync(ItemExecucaoViewModel item)
     {
         decimal? carga = decimal.TryParse(item.CargaTexto, NumberStyles.Number, CultureInfo.InvariantCulture, out var c) ? c : null;
@@ -155,33 +145,17 @@ public partial class ExecutarTreinoViewModel : ObservableObject
                 recordeAnterior = await _sessaoRepository.ObterRecordeCargaAsync(usuario.Id, item.ExercicioId);
         }
 
-        var linhasAfetadas = await _sessaoRepository.AtualizarExercicioAsync(item.SessaoExercicioId, item.Concluido, carga, repeticoes);
-
-        // Diagnóstico temporário: registra cada tentativa de salvar, pra descobrir
-        // por que às vezes o valor não gruda no banco.
-        try
-        {
-            var path = Path.Combine(FileSystem.AppDataDirectory, "diagnostico_salvar.txt");
-            File.AppendAllText(path,
-                $"[{DateTime.Now:HH:mm:ss.fff}] SessaoExercicioId={item.SessaoExercicioId} ExercicioId={item.ExercicioId} " +
-                $"Carga={carga} Concluido={item.Concluido} RecordeAnterior={recordeAnterior} LinhasAfetadas={linhasAfetadas}{Environment.NewLine}");
-        }
-        catch { /* ignora se não conseguir escrever o log */ }
+        await _sessaoRepository.AtualizarExercicioAsync(item.SessaoExercicioId, item.Concluido, carga, repeticoes);
 
         if (carga.HasValue && recordeAnterior.HasValue && carga.Value > recordeAnterior.Value)
         {
             await Shell.Current.MostrarInfoAsync(
-                "🏆 Novo recorde!",
+                "Novo recorde!",
                 $"Você bateu seu recorde anterior de {recordeAnterior:0.##} kg em {item.NomeExercicio}!\nNovo recorde: {carga:0.##} kg",
                 "Show!");
         }
     }
 
-    /// <summary>
-    /// Chamado quando um exercício é marcado como concluído — começa a contar o
-    /// descanso do zero. Cada pessoa descansa um tempo diferente, então não tem
-    /// alvo fixo: o usuário para quando quiser, com o botão "Parar".
-    /// </summary>
     public void IniciarDescanso()
     {
         _timerCancelamento?.Cancel();
@@ -205,7 +179,6 @@ public partial class ExecutarTreinoViewModel : ObservableObject
         }
         catch (TaskCanceledException)
         {
-            // Cancelado por "Parar" — sem problema.
         }
     }
 
@@ -221,9 +194,6 @@ public partial class ExecutarTreinoViewModel : ObservableObject
     {
         _timerCancelamento?.Cancel();
 
-        // Garante que tudo foi salvo, mesmo que o usuário tenha digitado um valor
-        // e clicado direto em "Finalizar" sem tirar o foco do campo antes (o que
-        // faria o salvamento automático via Unfocused nunca disparar).
         foreach (var item in Itens)
             await SalvarItemAsync(item);
 

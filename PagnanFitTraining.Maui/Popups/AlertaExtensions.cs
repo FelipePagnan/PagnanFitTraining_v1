@@ -4,11 +4,6 @@ using CommunityToolkit.Maui.Views;
 
 namespace PagnanFitTraining.Maui.Popups;
 
-/// <summary>
-/// Substitui Shell.Current.DisplayAlert(...) em todo o app por popups
-/// customizados nossos, que seguem a regra: 1 botão = centralizado,
-/// 2 botões = lado a lado do mesmo tamanho.
-/// </summary>
 public static class AlertaExtensions
 {
     public static async Task MostrarInfoAsync(this Shell shell, string titulo, string mensagem, string textoBotao = "OK")
@@ -17,7 +12,6 @@ public static class AlertaExtensions
         await shell.ShowPopupAsync(popup, PopupOptions.Empty, CancellationToken.None);
     }
 
-    /// <returns>true se o usuário tocou no botão de confirmar, false caso contrário (incluindo tocar fora do popup).</returns>
     public static async Task<bool> MostrarConfirmacaoAsync(
         this Shell shell,
         string titulo,

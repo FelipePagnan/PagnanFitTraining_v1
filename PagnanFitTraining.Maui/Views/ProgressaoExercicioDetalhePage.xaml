@@ -2,59 +2,55 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:local="clr-namespace:PagnanFitTraining.Maui"
              x:Class="PagnanFitTraining.Maui.Views.ProgressaoExercicioDetalhePage"
              x:DataType="vm:ProgressaoExercicioDetalheViewModel"
              Title="Progressão">
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Progressão"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Progressão" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
     <Grid>
 
         <ActivityIndicator IsRunning="{Binding EstaCarregando}"
-                            IsVisible="{Binding EstaCarregando}"
-                            VerticalOptions="Center"
-                            HorizontalOptions="Center" />
+                           IsVisible="{Binding EstaCarregando}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
 
         <ScrollView IsVisible="{Binding NaoEstaCarregando}">
-            <VerticalStackLayout Padding="20" Spacing="16">
+            <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="600" HorizontalOptions="Fill">
 
-                <Label Text="{Binding NomeExercicio}"
-                       FontSize="22"
-                       FontAttributes="Bold" />
+                <Label Text="{Binding NomeExercicio}" FontSize="22" FontAttributes="Bold" TextColor="White" />
 
-                <Frame IsVisible="{Binding TemRecorde}"
-                       BackgroundColor="#B8860B"
-                       CornerRadius="14"
-                       Padding="16"
-                       HasShadow="False">
-                    <Label Text="{Binding RecordeAtualTexto}"
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           TextColor="White" />
-                </Frame>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Border Grid.Column="0" Style="{StaticResource CardBorder}" IsVisible="{Binding TemRecorde}">
+                        <VerticalStackLayout Spacing="3">
+                            <HorizontalStackLayout Spacing="5">
+                                <Label FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Trophy}" FontSize="13" TextColor="#E0C24A" VerticalOptions="Center" />
+                                <Label Text="Recorde" FontSize="11" TextColor="{StaticResource MutedText}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding RecordeValorTexto}" FontSize="19" FontAttributes="Bold" TextColor="White" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource CardBorder}" IsVisible="{Binding TemResumo}">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="Evolução" FontSize="11" TextColor="{StaticResource MutedText}" />
+                            <Label Text="{Binding EvolucaoTexto}" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource AccentText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
 
-                <Frame IsVisible="{Binding TemResumo}"
-                       BackgroundColor="{StaticResource Primary}"
-                       CornerRadius="14"
-                       Padding="16"
-                       HasShadow="False">
-                    <Label Text="{Binding ResumoEvolucao}"
-                           FontSize="14"
-                           FontAttributes="Bold"
-                           TextColor="White" />
-                </Frame>
+                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding TemGrafico}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Carga (kg) ao longo do tempo" FontSize="12" TextColor="{StaticResource MutedText}" />
+                        <GraphicsView x:Name="GraficoView" HeightRequest="150" />
+                    </VerticalStackLayout>
+                </Border>
 
-                <Label Text="Histórico" FontSize="16" FontAttributes="Bold" Margin="0,8,0,0" />
+                <Label Text="Histórico" Style="{StaticResource SectionTitle}" Margin="2,4,0,0" />
 
                 <CollectionView ItemsSource="{Binding Itens}">
                     <CollectionView.ItemsLayout>
@@ -62,30 +58,16 @@
                     </CollectionView.ItemsLayout>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="vm:ItemProgressaoViewModel">
-                            <Frame BackgroundColor="{StaticResource CardBackground}"
-                                   CornerRadius="12"
-                                   Padding="14"
-                                   HasShadow="False">
+                            <Border Style="{StaticResource CardBorder}" Padding="14">
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-                                    <Label Grid.Column="0"
-                                           Text="🏆"
-                                           FontSize="16"
-                                           IsVisible="{Binding EhRecorde}"
-                                           VerticalOptions="Center" />
-                                    <Label Grid.Column="1"
-                                           Text="{Binding DataTexto}"
-                                           TextColor="White"
-                                           Opacity="0.8"
-                                           FontSize="14"
-                                           VerticalOptions="Center" />
-                                    <Label Grid.Column="2"
-                                           Text="{Binding CargaRepsTexto}"
-                                           TextColor="White"
-                                           FontAttributes="Bold"
-                                           FontSize="14"
-                                           VerticalOptions="Center" />
+                                    <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Trophy}" TextColor="#E0C24A" FontSize="15"
+                                           IsVisible="{Binding EhRecorde}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding DataTexto}"
+                                           TextColor="{StaticResource MutedText}" FontSize="14" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding CargaRepsTexto}"
+                                           TextColor="White" FontAttributes="Bold" FontSize="14" VerticalOptions="Center" />
                                 </Grid>
-                            </Frame>
+                            </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>

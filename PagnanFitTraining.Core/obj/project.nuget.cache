@@ -1,13 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "OvPIG6JLJFg=",
+  "dgSpecHash": "CWYG6j4EKhE=",
   "success": true,
-  "projectFilePath": "D:\\Estudos\\Projetos\\PagnanFitTraining\\PagnanFitTraining.Core\\PagnanFitTraining.Core.csproj",
-  "expectedPackageFiles": [
-    "C:\\Users\\luizf\\.nuget\\packages\\microsoft.net.illink.tasks\\10.0.10\\microsoft.net.illink.tasks.10.0.10.nupkg.sha512",
-    "C:\\Users\\luizf\\.nuget\\packages\\microsoft.ios.ref.net10.0_26.0\\26.0.11017\\microsoft.ios.ref.net10.0_26.0.26.0.11017.nupkg.sha512",
-    "C:\\Users\\luizf\\.nuget\\packages\\microsoft.maccatalyst.ref.net10.0_26.0\\26.0.11017\\microsoft.maccatalyst.ref.net10.0_26.0.26.0.11017.nupkg.sha512",
-    "C:\\Users\\luizf\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.19041.57\\microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg.sha512"
-  ],
+  "projectFilePath": "D:\\Estudos\\Projetos\\Em Criacao\\PagnanFitTraining_v1\\PagnanFitTraining.Core\\PagnanFitTraining.Core.csproj",
+  "expectedPackageFiles": [],
   "logs": []
 }

@@ -5,7 +5,6 @@ using PagnanFitTraining.Core.Models;
 
 namespace PagnanFitTraining.Maui.ViewModels;
 
-/// <summary>Uma linha de histórico já formatada pra exibição.</summary>
 public class ItemHistoricoViewModel
 {
     public string DataTexto { get; }

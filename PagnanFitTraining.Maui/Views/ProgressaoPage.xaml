@@ -2,72 +2,66 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:local="clr-namespace:PagnanFitTraining.Maui"
              xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
+             xmlns:controls="clr-namespace:PagnanFitTraining.Maui.Controls"
              x:Class="PagnanFitTraining.Maui.Views.ProgressaoPage"
              x:DataType="vm:ProgressaoViewModel"
              Title="Progressão">
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Progressão"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Progressão" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
     <Grid>
 
         <ActivityIndicator IsRunning="{Binding EstaCarregando}"
-                            IsVisible="{Binding EstaCarregando}"
-                            VerticalOptions="Center"
-                            HorizontalOptions="Center" />
+                           IsVisible="{Binding EstaCarregando}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
 
         <VerticalStackLayout IsVisible="{Binding ListaVazia}"
-                              VerticalOptions="Center"
-                              HorizontalOptions="Center"
-                              Spacing="8"
-                              Padding="24">
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="8"
+                             Padding="24">
             <Label Text="Ainda não há progressão registrada"
                    FontSize="16"
-                   TextColor="Gray"
+                   TextColor="{StaticResource MutedText}"
                    HorizontalOptions="Center" />
             <Label Text="Execute algum treino e registre a carga usada em cada exercício pra começar a acompanhar sua evolução aqui"
                    FontSize="14"
-                   TextColor="Gray"
+                   TextColor="{StaticResource MutedText}"
                    HorizontalOptions="Center"
                    HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
 
         <CollectionView x:Name="ListaExercicios"
-                         ItemsSource="{Binding Exercicios}"
-                         IsVisible="{Binding TemExercicios}"
-                         SelectionMode="Single"
-                         SelectionChanged="OnExercicioSelecionado"
-                         Margin="20">
+                        ItemsSource="{Binding Exercicios}"
+                        IsVisible="{Binding TemExercicios}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnExercicioSelecionado"
+                        Margin="20"
+                        MaximumWidthRequest="600"
+                        HorizontalOptions="Fill">
             <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="11" />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Exercicio">
-                    <Frame BackgroundColor="{StaticResource CardBackground}"
-                           CornerRadius="14"
-                           Padding="16"
-                           HasShadow="False">
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="{Binding Nome}"
-                                   FontSize="16"
-                                   FontAttributes="Bold"
-                                   TextColor="White" />
-                            <Label Text="{Binding GrupoMuscular}"
-                                   FontSize="13"
-                                   TextColor="White"
-                                   Opacity="0.6" />
-                        </VerticalStackLayout>
-                    </Frame>
+                    <Border Style="{StaticResource CardBorder}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <controls:AvatarView Grid.Column="0" Texto="{Binding GrupoMuscular}" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Nome}" FontSize="15" FontAttributes="Bold" TextColor="White" />
+                                <Label Text="{Binding GrupoMuscular}" FontSize="12" TextColor="{StaticResource MutedText}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.ChevronRight}" FontSize="24"
+                                   TextColor="{StaticResource AccentText}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>

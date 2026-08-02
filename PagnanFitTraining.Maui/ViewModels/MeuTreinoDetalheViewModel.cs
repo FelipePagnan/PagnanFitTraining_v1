@@ -51,6 +51,16 @@ public partial class MeuTreinoDetalheViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private async Task AlternarFavoritoAsync()
+    {
+        if (Treino is null)
+            return;
+
+        await _treinoRepository.AlternarFavoritoAsync(Treino.Id);
+        await CarregarAsync(); // recarrega para refletir o novo estado de favorito
+    }
+
+    [RelayCommand]
     private async Task EditarTreinoAsync()
     {
         if (Treino is null)

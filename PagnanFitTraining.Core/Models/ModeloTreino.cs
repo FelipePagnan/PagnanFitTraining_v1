@@ -22,10 +22,6 @@ public enum ObjetivoTreino
     Emagrecimento
 }
 
-/// <summary>
-/// Esboço pronto de treino (ABC, ABCD...) oferecido pelo sistema.
-/// Nunca é modificado diretamente pelo usuário — serve como "template" a ser copiado.
-/// </summary>
 public class ModeloTreino
 {
     public int Id { get; set; }
@@ -35,7 +31,6 @@ public class ModeloTreino
     public CategoriaTreino Categoria { get; set; }
     public NivelTreino Nivel { get; set; }
 
-    // Nulo para a categoria "Treinos Especiais" (idosos), que não se divide por objetivo.
     public ObjetivoTreino? Objetivo { get; set; }
 
     public List<ModeloTreinoDia> Dias { get; set; } = new();

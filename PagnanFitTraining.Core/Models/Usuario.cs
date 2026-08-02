@@ -9,7 +9,6 @@ public enum GeneroUsuario
 
 public class Usuario
 {
-    /// <summary>Quantidade máxima de perfis permitidos no mesmo dispositivo.</summary>
     public const int LimitePerfis = 5;
 
     public int Id { get; set; }
@@ -17,9 +16,6 @@ public class Usuario
 
     public GeneroUsuario Genero { get; set; } = GeneroUsuario.NaoDeclarado;
 
-    /// <summary>
-    /// PIN armazenado como hash (nunca em texto puro), mesmo sendo autenticação local.
-    /// </summary>
     public string PinHash { get; set; } = string.Empty;
 
     public DateTime CriadoEm { get; set; } = DateTime.UtcNow;

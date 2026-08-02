@@ -8,116 +8,101 @@
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Configurações"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Configurações" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
     <Grid>
 
         <ActivityIndicator IsRunning="{Binding EstaCarregando}"
-                            IsVisible="{Binding EstaCarregando}"
-                            VerticalOptions="Center"
-                            HorizontalOptions="Center" />
+                           IsVisible="{Binding EstaCarregando}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
 
-        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Start" IsVisible="{Binding NaoEstaCarregando}">
+        <ScrollView IsVisible="{Binding NaoEstaCarregando}">
+            <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="600" HorizontalOptions="Fill">
 
-            <Frame BackgroundColor="{StaticResource CardBackground}"
-                   CornerRadius="16"
-                   Padding="18"
-                   HasShadow="False">
-                <VerticalStackLayout Spacing="12">
+                <Border Style="{StaticResource CardBorder}" Padding="18">
+                    <VerticalStackLayout Spacing="14">
 
-                    <Label Text="Seus dados" FontSize="15" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Seus dados" FontSize="15" FontAttributes="Bold" TextColor="White" />
 
-                    <Entry Placeholder="Seu nome"
-                           Text="{Binding Nome}" />
+                        <Border Style="{StaticResource FieldBorder}">
+                            <Entry Placeholder="Seu nome" Text="{Binding Nome}" BackgroundColor="Transparent" />
+                        </Border>
 
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="Gênero" FontSize="13" TextColor="Gray" />
-                        <HorizontalStackLayout Spacing="16"
-                                                RadioButtonGroup.GroupName="GeneroConfig"
-                                                RadioButtonGroup.SelectedValue="{Binding GeneroSelecionado}">
-                            <RadioButton Content="Masculino" Value="Masculino" />
-                            <RadioButton Content="Feminino" Value="Feminino" />
-                            <RadioButton Content="Não declarar" Value="NaoDeclarado" />
-                        </HorizontalStackLayout>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Gênero" FontSize="13" TextColor="{StaticResource MutedText}" />
+                            <HorizontalStackLayout Spacing="16"
+                                                   RadioButtonGroup.GroupName="GeneroConfig"
+                                                   RadioButtonGroup.SelectedValue="{Binding GeneroSelecionado}">
+                                <RadioButton Content="Masculino" Value="Masculino" />
+                                <RadioButton Content="Feminino" Value="Feminino" />
+                                <RadioButton Content="Não declarar" Value="NaoDeclarado" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                        <Label Text="{Binding MensagemErro}" TextColor="Red" IsVisible="{Binding TemErro}" />
+
+                        <Button Text="Salvar alterações"
+                                Command="{Binding SalvarCommand}"
+                                HorizontalOptions="Start"
+                                Margin="0,4,0,0" />
+
+                        <ActivityIndicator IsRunning="{Binding EstaSalvando}" IsVisible="{Binding EstaSalvando}" />
+
                     </VerticalStackLayout>
+                </Border>
 
-                    <Label Text="{Binding MensagemErro}"
-                           TextColor="Red"
-                           IsVisible="{Binding TemErro}" />
+                <Border Style="{StaticResource CardBorder}" Padding="18">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Excluir perfil" FontSize="15" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Apaga também todos os treinos e o histórico salvos neste perfil. Essa ação não pode ser desfeita."
+                               TextColor="{StaticResource MutedText}" FontSize="13" />
+                        <Button Text="Excluir perfil"
+                                Command="{Binding AbrirConfirmacaoExclusaoCommand}"
+                                BackgroundColor="Transparent"
+                                TextColor="#E07A7A"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Start"
+                                Padding="0"
+                                Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+                </Border>
 
-                    <Button Text="Salvar alterações"
-                            Command="{Binding SalvarCommand}"
-                            HorizontalOptions="Start"
-                            MaximumWidthRequest="260"
-                            Margin="0,4,0,0" />
+            </VerticalStackLayout>
+        </ScrollView>
 
-                    <ActivityIndicator IsRunning="{Binding EstaSalvando}"
-                                        IsVisible="{Binding EstaSalvando}" />
+        <Grid BackgroundColor="#CC000000" IsVisible="{Binding ExibindoConfirmacaoExclusao}">
 
-                </VerticalStackLayout>
-            </Frame>
-
-            <Frame BackgroundColor="{StaticResource CardBackground}"
-                   CornerRadius="16"
-                   Padding="18"
-                   HasShadow="False">
-                <VerticalStackLayout Spacing="10">
-                    <Label Text="Excluir perfil" FontSize="15" FontAttributes="Bold" TextColor="White" />
-                    <Label Text="Apaga também todos os treinos e o histórico salvos neste perfil. Essa ação não pode ser desfeita."
-                           TextColor="Gray"
-                           FontSize="13" />
-                    <Button Text="🗑  Excluir perfil"
-                            Command="{Binding AbrirConfirmacaoExclusaoCommand}"
-                            BackgroundColor="Transparent"
-                            TextColor="#FF6B6B"
-                            FontSize="14"
-                            FontAttributes="Bold"
-                            HorizontalOptions="Start"
-                            Padding="0"
-                            Margin="0,4,0,0" />
-                </VerticalStackLayout>
-            </Frame>
-
-        </VerticalStackLayout>
-
-        <!-- ===================== OVERLAY: CONFIRMAR EXCLUSÃO COM PIN ===================== -->
-        <Grid BackgroundColor="#CC000000"
-              IsVisible="{Binding ExibindoConfirmacaoExclusao}">
-
-            <Border StrokeShape="RoundRectangle 16"
+            <Border Style="{StaticResource CardBorder}"
                     Padding="24"
                     VerticalOptions="Center"
                     HorizontalOptions="Center"
-                    WidthRequest="300"
-                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+                    WidthRequest="300">
                 <VerticalStackLayout Spacing="12">
 
                     <Label Text="Excluir perfil"
-                           FontSize="18"
-                           FontAttributes="Bold"
-                           TextColor="Red"
+                           FontSize="18" FontAttributes="Bold"
+                           TextColor="#E07A7A"
                            HorizontalOptions="Center" />
 
                     <Label Text="Digite seu PIN pra confirmar. Essa ação não pode ser desfeita."
-                           TextColor="Gray"
+                           TextColor="{StaticResource MutedText}"
                            FontSize="13"
                            HorizontalOptions="Center"
                            HorizontalTextAlignment="Center" />
 
-                    <Entry Placeholder="••••"
-                           Text="{Binding PinExclusao}"
-                           Keyboard="Numeric"
-                           IsPassword="True"
-                           MaxLength="4"
-                           HorizontalTextAlignment="Center" />
+                    <Border Style="{StaticResource FieldBorder}">
+                        <Entry Placeholder="••••"
+                               Text="{Binding PinExclusao}"
+                               Keyboard="Numeric"
+                               IsPassword="True"
+                               MaxLength="4"
+                               HorizontalTextAlignment="Center"
+                               BackgroundColor="Transparent" />
+                    </Border>
 
                     <Label Text="{Binding MensagemErroExclusao}"
                            TextColor="Red"
@@ -134,11 +119,11 @@
                         <Button Grid.Column="1"
                                 Text="Cancelar"
                                 Command="{Binding CancelarExclusaoCommand}"
-                                BackgroundColor="Transparent" />
+                                BackgroundColor="Transparent"
+                                TextColor="{StaticResource MutedText}" />
                     </Grid>
 
-                    <ActivityIndicator IsRunning="{Binding EstaExcluindo}"
-                                        IsVisible="{Binding EstaExcluindo}" />
+                    <ActivityIndicator IsRunning="{Binding EstaExcluindo}" IsVisible="{Binding EstaExcluindo}" />
 
                 </VerticalStackLayout>
             </Border>

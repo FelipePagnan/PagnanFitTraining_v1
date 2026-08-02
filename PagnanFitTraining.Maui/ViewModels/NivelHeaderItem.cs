@@ -3,12 +3,6 @@ using PagnanFitTraining.Core.Models;
 
 namespace PagnanFitTraining.Maui.ViewModels;
 
-/// <summary>
-/// Cabeçalho de seção (Iniciante/Intermediário/Avançado) usado na lista
-/// achatada de "Todos os treinos disponíveis", pra separar os modelos por
-/// nível. Pode ser expandido/recolhido, igual ao GrupoHeaderItem da tela
-/// de selecionar exercício.
-/// </summary>
 public partial class NivelHeaderItem : ObservableObject
 {
     public string Titulo { get; }

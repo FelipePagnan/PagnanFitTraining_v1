@@ -23,13 +23,15 @@ public partial class ExecutarTreinoPage : ContentPage
         };
     }
 
-    private async void OnConcluidoChanged(object? sender, CheckedChangedEventArgs e)
+    private async void OnConcluidoTapped(object? sender, TappedEventArgs e)
     {
-        if (sender is CheckBox { BindingContext: ItemExecucaoViewModel item })
+        if (sender is Element { BindingContext: ItemExecucaoViewModel item })
         {
+            item.Concluido = !item.Concluido;
+
             await _viewModel.SalvarItemAsync(item);
 
-            if (e.Value)
+            if (item.Concluido)
                 _viewModel.IniciarDescanso();
         }
     }

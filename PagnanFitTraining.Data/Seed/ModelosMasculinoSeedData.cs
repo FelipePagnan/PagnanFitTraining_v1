@@ -2,14 +2,11 @@ using PagnanFitTraining.Core.Models;
 
 namespace PagnanFitTraining.Data.Seed;
 
-/// <summary>Treinos prontos da categoria Masculino.</summary>
 public static class ModelosMasculinoSeedData
 {
     public static List<ModeloTreino> Obter(ModeloTreinoBuilder b)
     {
         var modelos = new List<ModeloTreino>();
-
-        // ===================== MASCULINO / INICIANTE / HIPERTROFIA =====================
 
         modelos.Add(new ModeloTreino
         {
@@ -69,8 +66,6 @@ public static class ModelosMasculinoSeedData
             }
         });
 
-        // ===================== MASCULINO / INICIANTE / FORÇA =====================
-
         modelos.Add(new ModeloTreino
         {
             Nome = "Full Body Força",
@@ -104,8 +99,6 @@ public static class ModelosMasculinoSeedData
             }
         });
 
-        // ===================== MASCULINO / INICIANTE / RESISTÊNCIA MUSCULAR =====================
-
         modelos.Add(new ModeloTreino
         {
             Nome = "Full Body Resistência",
@@ -137,8 +130,6 @@ public static class ModelosMasculinoSeedData
             }
         });
 
-        // ===================== MASCULINO / INICIANTE / EMAGRECIMENTO =====================
-
         modelos.Add(new ModeloTreino
         {
             Nome = "Full Body Emagrecimento",
@@ -169,8 +160,6 @@ public static class ModelosMasculinoSeedData
                     ("Desenvolvimento com Barra",4,15), ("Corrida Estacionária",4,15), ("Abdominal no Solo",4,15)),
             }
         });
-
-        // ===================== MASCULINO / INTERMEDIÁRIO / HIPERTROFIA =====================
 
         modelos.Add(new ModeloTreino
         {
@@ -232,8 +221,6 @@ public static class ModelosMasculinoSeedData
             }
         });
 
-        // ===================== MASCULINO / INTERMEDIÁRIO / FORÇA =====================
-
         modelos.Add(new ModeloTreino
         {
             Nome = "Upper / Lower Força",
@@ -272,8 +259,6 @@ public static class ModelosMasculinoSeedData
                     ("Desenvolvimento com Barra",5,5), ("Elevação Lateral",4,8)),
             }
         });
-
-        // ===================== MASCULINO / INTERMEDIÁRIO / RESISTÊNCIA MUSCULAR =====================
 
         modelos.Add(new ModeloTreino
         {
@@ -314,8 +299,6 @@ public static class ModelosMasculinoSeedData
             }
         });
 
-        // ===================== MASCULINO / INTERMEDIÁRIO / EMAGRECIMENTO =====================
-
         modelos.Add(new ModeloTreino
         {
             Nome = "ABC Emagrecimento",
@@ -352,8 +335,6 @@ public static class ModelosMasculinoSeedData
                     ("Corrida Estacionária",4,30)),
             }
         });
-
-        // ===================== MASCULINO / AVANÇADO / HIPERTROFIA =====================
 
         modelos.Add(new ModeloTreino
         {
@@ -430,8 +411,6 @@ public static class ModelosMasculinoSeedData
             }
         });
 
-        // ===================== MASCULINO / AVANÇADO / FORÇA =====================
-
         modelos.Add(new ModeloTreino
         {
             Nome = "PPL Força",
@@ -473,8 +452,6 @@ public static class ModelosMasculinoSeedData
                     ("Rosca Direta",5,6), ("Rosca Scott",5,6), ("Tríceps Testa",5,6), ("Tríceps Pulley Barra Reta",5,6)),
             }
         });
-
-        // ===================== MASCULINO / AVANÇADO / RESISTÊNCIA MUSCULAR =====================
 
         modelos.Add(new ModeloTreino
         {
@@ -520,8 +497,6 @@ public static class ModelosMasculinoSeedData
             }
         });
 
-        // ===================== MASCULINO / AVANÇADO / EMAGRECIMENTO =====================
-
         modelos.Add(new ModeloTreino
         {
             Nome = "PPL Emagrecimento",
@@ -565,6 +540,348 @@ public static class ModelosMasculinoSeedData
                 b.Dia("F", "Braços e Abdômen + Cardio", 5,
                     ("Rosca Direta",4,15), ("Rosca Martelo",4,15), ("Tríceps Pulley Barra Reta",4,15),
                     ("Crunch Máquina",4,20), ("Prancha Clássica",4,45)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 1x - Iniciante - Hipertrofia",
+            FrequenciaSemanal = 1,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Iniciante,
+            Objetivo = ObjetivoTreino.Hipertrofia,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Corpo Todo", 0,
+                    ("Chest Press Convergente",2,12), ("Puxada Triângulo",2,12), ("Agachamento Goblet",2,12), ("Leg Press Horizontal",2,12), ("Flexora Deitada",2,12), ("Elevação Pélvica na Máquina",2,12), ("Panturrilha no Hack",2,12), ("Pallof Press",2,12)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 2x - Iniciante - Força",
+            FrequenciaSemanal = 2,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Iniciante,
+            Objetivo = ObjetivoTreino.Forca,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Inferiores e Core", 0,
+                    ("Agachamento Goblet",3,6), ("Leg Press Horizontal",3,6), ("Flexora Deitada",3,6), ("Elevação Pélvica na Máquina",3,6), ("Panturrilha no Hack",3,6), ("Crunch na Polia Alta",3,6)),
+                b.Dia("B", "Superiores", 1,
+                    ("Chest Press Convergente",3,6), ("Puxada Triângulo",3,6), ("Desenvolvimento Landmine",3,6), ("Rosca Drag",3,6), ("Tríceps Barra V",3,6), ("Remada Máquina Pegada Pronada",3,6)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 3x - Iniciante - Resistência Muscular",
+            FrequenciaSemanal = 3,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Iniciante,
+            Objetivo = ObjetivoTreino.ResistenciaMuscular,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Peito, Ombros e Tríceps", 0,
+                    ("Chest Press Convergente",3,15), ("Supino com Halteres Neutro",3,15), ("Desenvolvimento Landmine",3,15), ("Elevação Lateral com Halteres Sentado",3,15), ("Tríceps Barra V",3,15)),
+                b.Dia("B", "Costas e Bíceps", 1,
+                    ("Puxada Triângulo",3,15), ("Remada Máquina Pegada Pronada",3,15), ("Pullover na Máquina",3,15), ("Rosca Drag",3,15), ("Rosca Martelo no Cabo",3,15)),
+                b.Dia("C", "Pernas e Abdômen", 2,
+                    ("Agachamento Goblet",3,15), ("Leg Press Horizontal",3,15), ("Flexora Deitada",3,15), ("Elevação Pélvica na Máquina",3,15), ("Panturrilha no Hack",3,15), ("Pallof Press",3,15)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 4x - Iniciante - Emagrecimento",
+            FrequenciaSemanal = 4,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Iniciante,
+            Objetivo = ObjetivoTreino.Emagrecimento,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Upper A", 0,
+                    ("Chest Press Convergente",2,15), ("Puxada Triângulo",2,15), ("Desenvolvimento Landmine",2,15), ("Rosca Drag",2,15), ("Tríceps Barra V",2,15)),
+                b.Dia("B", "Lower A", 1,
+                    ("Agachamento Goblet",2,15), ("Leg Press Horizontal",2,15), ("Flexora Deitada",2,15), ("Elevação Pélvica na Máquina",2,15), ("Panturrilha no Hack",2,15)),
+                b.Dia("C", "Upper B", 2,
+                    ("Supino com Halteres Neutro",2,15), ("Remada Serrote com Halter",2,15), ("Desenvolvimento Arnold na Máquina",2,15), ("Rosca Scott com Halteres",2,15), ("Extensão de Tríceps no Cabo Cruzado",2,15)),
+                b.Dia("D", "Lower B", 3,
+                    ("Hack Squat Invertido",2,15), ("Passada Reversa",2,15), ("Nordic Curl",2,15), ("Hip Thrust Unilateral",2,15), ("Panturrilha Unilateral no Leg Press",2,15)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 5x - Iniciante - Hipertrofia",
+            FrequenciaSemanal = 5,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Iniciante,
+            Objetivo = ObjetivoTreino.Hipertrofia,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Peito e Tríceps", 0,
+                    ("Chest Press Convergente",2,12), ("Supino com Halteres Neutro",2,12), ("Crucifixo na Polia Alta",2,12), ("Tríceps Barra V",2,12), ("Tríceps Testa com Halteres",2,12)),
+                b.Dia("B", "Costas e Bíceps", 1,
+                    ("Puxada Triângulo",2,12), ("Remada Máquina Pegada Pronada",2,12), ("Pullover na Máquina",2,12), ("Rosca Drag",2,12), ("Rosca Martelo no Cabo",2,12)),
+                b.Dia("C", "Pernas A", 2,
+                    ("Agachamento Goblet",2,12), ("Leg Press Horizontal",2,12), ("Flexora Deitada",2,12), ("Panturrilha no Hack",2,12)),
+                b.Dia("D", "Ombros e Trapézio", 3,
+                    ("Desenvolvimento Landmine",2,12), ("Elevação Lateral com Halteres Sentado",2,12), ("Crucifixo Invertido na Polia",2,12), ("Encolhimento no Smith",2,12), ("Farmer Walk",2,12)),
+                b.Dia("E", "Pernas B e Core", 4,
+                    ("Hack Squat Invertido",2,12), ("Passada Reversa",2,12), ("Nordic Curl",2,12), ("Elevação Pélvica na Máquina",2,12), ("Crunch na Polia Alta",2,12)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 6x - Iniciante - Hipertrofia",
+            FrequenciaSemanal = 6,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Iniciante,
+            Objetivo = ObjetivoTreino.Hipertrofia,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Push A", 0,
+                    ("Chest Press Convergente",2,12), ("Supino com Halteres Neutro",2,12), ("Desenvolvimento Landmine",2,12), ("Tríceps Barra V",2,12)),
+                b.Dia("B", "Pull A", 1,
+                    ("Puxada Triângulo",2,12), ("Remada Máquina Pegada Pronada",2,12), ("Rosca Drag",2,12), ("Rosca Martelo no Cabo",2,12)),
+                b.Dia("C", "Legs A", 2,
+                    ("Agachamento Goblet",2,12), ("Leg Press Horizontal",2,12), ("Flexora Deitada",2,12), ("Panturrilha no Hack",2,12)),
+                b.Dia("D", "Push B", 3,
+                    ("Crucifixo na Polia Alta",2,12), ("Desenvolvimento Arnold na Máquina",2,12), ("Elevação Lateral Inclinado",2,12), ("Extensão de Tríceps no Cabo Cruzado",2,12)),
+                b.Dia("E", "Pull B", 4,
+                    ("Puxada Alta na Máquina",2,12), ("Pullover na Máquina",2,12), ("Remada Serrote com Halter",2,12), ("Rosca Scott com Halteres",2,12)),
+                b.Dia("F", "Legs B", 5,
+                    ("Hack Squat Invertido",2,12), ("Passada Reversa",2,12), ("Nordic Curl",2,12), ("Hip Thrust Unilateral",2,12), ("Pallof Press",2,12)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 1x - Intermediario - Hipertrofia",
+            FrequenciaSemanal = 1,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Intermediario,
+            Objetivo = ObjetivoTreino.Hipertrofia,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Corpo Todo", 0,
+                    ("Chest Press Convergente",3,10), ("Puxada Triângulo",3,10), ("Agachamento Goblet",3,10), ("Leg Press Horizontal",3,10), ("Flexora Deitada",3,10), ("Elevação Pélvica na Máquina",3,10), ("Panturrilha no Hack",3,10), ("Pallof Press",3,10)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 2x - Intermediario - Força",
+            FrequenciaSemanal = 2,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Intermediario,
+            Objetivo = ObjetivoTreino.Forca,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Inferiores e Core", 0,
+                    ("Agachamento Goblet",4,5), ("Leg Press Horizontal",4,5), ("Flexora Deitada",4,5), ("Elevação Pélvica na Máquina",4,5), ("Panturrilha no Hack",4,5), ("Crunch na Polia Alta",4,5)),
+                b.Dia("B", "Superiores", 1,
+                    ("Chest Press Convergente",4,5), ("Puxada Triângulo",4,5), ("Desenvolvimento Landmine",4,5), ("Rosca Drag",4,5), ("Tríceps Barra V",4,5), ("Remada Máquina Pegada Pronada",4,5)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 3x - Intermediario - Resistência Muscular",
+            FrequenciaSemanal = 3,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Intermediario,
+            Objetivo = ObjetivoTreino.ResistenciaMuscular,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Peito, Ombros e Tríceps", 0,
+                    ("Chest Press Convergente",4,14), ("Supino com Halteres Neutro",4,14), ("Desenvolvimento Landmine",4,14), ("Elevação Lateral com Halteres Sentado",4,14), ("Tríceps Barra V",4,14)),
+                b.Dia("B", "Costas e Bíceps", 1,
+                    ("Puxada Triângulo",4,14), ("Remada Máquina Pegada Pronada",4,14), ("Pullover na Máquina",4,14), ("Rosca Drag",4,14), ("Rosca Martelo no Cabo",4,14)),
+                b.Dia("C", "Pernas e Abdômen", 2,
+                    ("Agachamento Goblet",4,14), ("Leg Press Horizontal",4,14), ("Flexora Deitada",4,14), ("Elevação Pélvica na Máquina",4,14), ("Panturrilha no Hack",4,14), ("Pallof Press",4,14)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 4x - Intermediario - Emagrecimento",
+            FrequenciaSemanal = 4,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Intermediario,
+            Objetivo = ObjetivoTreino.Emagrecimento,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Upper A", 0,
+                    ("Chest Press Convergente",3,14), ("Puxada Triângulo",3,14), ("Desenvolvimento Landmine",3,14), ("Rosca Drag",3,14), ("Tríceps Barra V",3,14)),
+                b.Dia("B", "Lower A", 1,
+                    ("Agachamento Goblet",3,14), ("Leg Press Horizontal",3,14), ("Flexora Deitada",3,14), ("Elevação Pélvica na Máquina",3,14), ("Panturrilha no Hack",3,14)),
+                b.Dia("C", "Upper B", 2,
+                    ("Supino com Halteres Neutro",3,14), ("Remada Serrote com Halter",3,14), ("Desenvolvimento Arnold na Máquina",3,14), ("Rosca Scott com Halteres",3,14), ("Extensão de Tríceps no Cabo Cruzado",3,14)),
+                b.Dia("D", "Lower B", 3,
+                    ("Hack Squat Invertido",3,14), ("Passada Reversa",3,14), ("Nordic Curl",3,14), ("Hip Thrust Unilateral",3,14), ("Panturrilha Unilateral no Leg Press",3,14)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 5x - Intermediario - Hipertrofia",
+            FrequenciaSemanal = 5,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Intermediario,
+            Objetivo = ObjetivoTreino.Hipertrofia,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Peito e Tríceps", 0,
+                    ("Chest Press Convergente",3,10), ("Supino com Halteres Neutro",3,10), ("Crucifixo na Polia Alta",3,10), ("Tríceps Barra V",3,10), ("Tríceps Testa com Halteres",3,10)),
+                b.Dia("B", "Costas e Bíceps", 1,
+                    ("Puxada Triângulo",3,10), ("Remada Máquina Pegada Pronada",3,10), ("Pullover na Máquina",3,10), ("Rosca Drag",3,10), ("Rosca Martelo no Cabo",3,10)),
+                b.Dia("C", "Pernas A", 2,
+                    ("Agachamento Goblet",3,10), ("Leg Press Horizontal",3,10), ("Flexora Deitada",3,10), ("Panturrilha no Hack",3,10)),
+                b.Dia("D", "Ombros e Trapézio", 3,
+                    ("Desenvolvimento Landmine",3,10), ("Elevação Lateral com Halteres Sentado",3,10), ("Crucifixo Invertido na Polia",3,10), ("Encolhimento no Smith",3,10), ("Farmer Walk",3,10)),
+                b.Dia("E", "Pernas B e Core", 4,
+                    ("Hack Squat Invertido",3,10), ("Passada Reversa",3,10), ("Nordic Curl",3,10), ("Elevação Pélvica na Máquina",3,10), ("Crunch na Polia Alta",3,10)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 6x - Intermediario - Hipertrofia",
+            FrequenciaSemanal = 6,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Intermediario,
+            Objetivo = ObjetivoTreino.Hipertrofia,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Push A", 0,
+                    ("Chest Press Convergente",3,10), ("Supino com Halteres Neutro",3,10), ("Desenvolvimento Landmine",3,10), ("Tríceps Barra V",3,10)),
+                b.Dia("B", "Pull A", 1,
+                    ("Puxada Triângulo",3,10), ("Remada Máquina Pegada Pronada",3,10), ("Rosca Drag",3,10), ("Rosca Martelo no Cabo",3,10)),
+                b.Dia("C", "Legs A", 2,
+                    ("Agachamento Goblet",3,10), ("Leg Press Horizontal",3,10), ("Flexora Deitada",3,10), ("Panturrilha no Hack",3,10)),
+                b.Dia("D", "Push B", 3,
+                    ("Crucifixo na Polia Alta",3,10), ("Desenvolvimento Arnold na Máquina",3,10), ("Elevação Lateral Inclinado",3,10), ("Extensão de Tríceps no Cabo Cruzado",3,10)),
+                b.Dia("E", "Pull B", 4,
+                    ("Puxada Alta na Máquina",3,10), ("Pullover na Máquina",3,10), ("Remada Serrote com Halter",3,10), ("Rosca Scott com Halteres",3,10)),
+                b.Dia("F", "Legs B", 5,
+                    ("Hack Squat Invertido",3,10), ("Passada Reversa",3,10), ("Nordic Curl",3,10), ("Hip Thrust Unilateral",3,10), ("Pallof Press",3,10)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 1x - Avancado - Hipertrofia",
+            FrequenciaSemanal = 1,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Avancado,
+            Objetivo = ObjetivoTreino.Hipertrofia,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Corpo Todo", 0,
+                    ("Chest Press Convergente",4,8), ("Puxada Triângulo",4,8), ("Agachamento Goblet",4,8), ("Leg Press Horizontal",4,8), ("Flexora Deitada",4,8), ("Elevação Pélvica na Máquina",4,8), ("Panturrilha no Hack",4,8), ("Pallof Press",4,8)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 2x - Avancado - Força",
+            FrequenciaSemanal = 2,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Avancado,
+            Objetivo = ObjetivoTreino.Forca,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Inferiores e Core", 0,
+                    ("Agachamento Goblet",5,4), ("Leg Press Horizontal",5,4), ("Flexora Deitada",5,4), ("Elevação Pélvica na Máquina",5,4), ("Panturrilha no Hack",5,4), ("Crunch na Polia Alta",5,4)),
+                b.Dia("B", "Superiores", 1,
+                    ("Chest Press Convergente",5,4), ("Puxada Triângulo",5,4), ("Desenvolvimento Landmine",5,4), ("Rosca Drag",5,4), ("Tríceps Barra V",5,4), ("Remada Máquina Pegada Pronada",5,4)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 3x - Avancado - Resistência Muscular",
+            FrequenciaSemanal = 3,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Avancado,
+            Objetivo = ObjetivoTreino.ResistenciaMuscular,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Peito, Ombros e Tríceps", 0,
+                    ("Chest Press Convergente",5,12), ("Supino com Halteres Neutro",5,12), ("Desenvolvimento Landmine",5,12), ("Elevação Lateral com Halteres Sentado",5,12), ("Tríceps Barra V",5,12)),
+                b.Dia("B", "Costas e Bíceps", 1,
+                    ("Puxada Triângulo",5,12), ("Remada Máquina Pegada Pronada",5,12), ("Pullover na Máquina",5,12), ("Rosca Drag",5,12), ("Rosca Martelo no Cabo",5,12)),
+                b.Dia("C", "Pernas e Abdômen", 2,
+                    ("Agachamento Goblet",5,12), ("Leg Press Horizontal",5,12), ("Flexora Deitada",5,12), ("Elevação Pélvica na Máquina",5,12), ("Panturrilha no Hack",5,12), ("Pallof Press",5,12)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 4x - Avancado - Emagrecimento",
+            FrequenciaSemanal = 4,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Avancado,
+            Objetivo = ObjetivoTreino.Emagrecimento,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Upper A", 0,
+                    ("Chest Press Convergente",4,12), ("Puxada Triângulo",4,12), ("Desenvolvimento Landmine",4,12), ("Rosca Drag",4,12), ("Tríceps Barra V",4,12)),
+                b.Dia("B", "Lower A", 1,
+                    ("Agachamento Goblet",4,12), ("Leg Press Horizontal",4,12), ("Flexora Deitada",4,12), ("Elevação Pélvica na Máquina",4,12), ("Panturrilha no Hack",4,12)),
+                b.Dia("C", "Upper B", 2,
+                    ("Supino com Halteres Neutro",4,12), ("Remada Serrote com Halter",4,12), ("Desenvolvimento Arnold na Máquina",4,12), ("Rosca Scott com Halteres",4,12), ("Extensão de Tríceps no Cabo Cruzado",4,12)),
+                b.Dia("D", "Lower B", 3,
+                    ("Hack Squat Invertido",4,12), ("Passada Reversa",4,12), ("Nordic Curl",4,12), ("Hip Thrust Unilateral",4,12), ("Panturrilha Unilateral no Leg Press",4,12)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 5x - Avancado - Hipertrofia",
+            FrequenciaSemanal = 5,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Avancado,
+            Objetivo = ObjetivoTreino.Hipertrofia,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Peito e Tríceps", 0,
+                    ("Chest Press Convergente",4,8), ("Supino com Halteres Neutro",4,8), ("Crucifixo na Polia Alta",4,8), ("Tríceps Barra V",4,8), ("Tríceps Testa com Halteres",4,8)),
+                b.Dia("B", "Costas e Bíceps", 1,
+                    ("Puxada Triângulo",4,8), ("Remada Máquina Pegada Pronada",4,8), ("Pullover na Máquina",4,8), ("Rosca Drag",4,8), ("Rosca Martelo no Cabo",4,8)),
+                b.Dia("C", "Pernas A", 2,
+                    ("Agachamento Goblet",4,8), ("Leg Press Horizontal",4,8), ("Flexora Deitada",4,8), ("Panturrilha no Hack",4,8)),
+                b.Dia("D", "Ombros e Trapézio", 3,
+                    ("Desenvolvimento Landmine",4,8), ("Elevação Lateral com Halteres Sentado",4,8), ("Crucifixo Invertido na Polia",4,8), ("Encolhimento no Smith",4,8), ("Farmer Walk",4,8)),
+                b.Dia("E", "Pernas B e Core", 4,
+                    ("Hack Squat Invertido",4,8), ("Passada Reversa",4,8), ("Nordic Curl",4,8), ("Elevação Pélvica na Máquina",4,8), ("Crunch na Polia Alta",4,8)),
+            }
+        });
+
+        modelos.Add(new ModeloTreino
+        {
+            Nome = "Masculino 6x - Avancado - Hipertrofia",
+            FrequenciaSemanal = 6,
+            Categoria = CategoriaTreino.Masculino,
+            Nivel = NivelTreino.Avancado,
+            Objetivo = ObjetivoTreino.Hipertrofia,
+            Dias = new List<ModeloTreinoDia>
+            {
+                b.Dia("A", "Push A", 0,
+                    ("Chest Press Convergente",4,8), ("Supino com Halteres Neutro",4,8), ("Desenvolvimento Landmine",4,8), ("Tríceps Barra V",4,8)),
+                b.Dia("B", "Pull A", 1,
+                    ("Puxada Triângulo",4,8), ("Remada Máquina Pegada Pronada",4,8), ("Rosca Drag",4,8), ("Rosca Martelo no Cabo",4,8)),
+                b.Dia("C", "Legs A", 2,
+                    ("Agachamento Goblet",4,8), ("Leg Press Horizontal",4,8), ("Flexora Deitada",4,8), ("Panturrilha no Hack",4,8)),
+                b.Dia("D", "Push B", 3,
+                    ("Crucifixo na Polia Alta",4,8), ("Desenvolvimento Arnold na Máquina",4,8), ("Elevação Lateral Inclinado",4,8), ("Extensão de Tríceps no Cabo Cruzado",4,8)),
+                b.Dia("E", "Pull B", 4,
+                    ("Puxada Alta na Máquina",4,8), ("Pullover na Máquina",4,8), ("Remada Serrote com Halter",4,8), ("Rosca Scott com Halteres",4,8)),
+                b.Dia("F", "Legs B", 5,
+                    ("Hack Squat Invertido",4,8), ("Passada Reversa",4,8), ("Nordic Curl",4,8), ("Hip Thrust Unilateral",4,8), ("Pallof Press",4,8)),
             }
         });
 

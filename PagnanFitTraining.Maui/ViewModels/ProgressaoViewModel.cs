@@ -52,13 +52,6 @@ public partial class ProgressaoViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            try
-            {
-                var path = Path.Combine(FileSystem.AppDataDirectory, "erro_progressao.txt");
-                File.WriteAllText(path, $"[{DateTime.Now}]{Environment.NewLine}{ex}");
-            }
-            catch { /* se nem isso funcionar, mostra só o alerta */ }
-
             await Shell.Current.MostrarInfoAsync("Erro ao carregar progressão", $"{ex.GetType().Name}: {ex.Message}");
         }
 

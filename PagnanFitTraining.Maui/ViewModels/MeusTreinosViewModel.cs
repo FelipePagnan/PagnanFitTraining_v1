@@ -1,8 +1,12 @@
 using System.Collections.ObjectModel;
+using CommunityToolkit.Maui.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PagnanFitTraining.Core.Interfaces;
 using PagnanFitTraining.Core.Models;
+using PagnanFitTraining.Core.Services;
+using PagnanFitTraining.Maui.Popups;
+using PagnanFitTraining.Maui.Services;
 
 namespace PagnanFitTraining.Maui.ViewModels;
 
@@ -13,7 +17,6 @@ public partial class MeusTreinosViewModel : ObservableObject
 
     private List<Treino> _todosTreinos = new();
 
-    /// <summary>Lista já filtrada pela busca — é o que a tela mostra de fato.</summary>
     public ObservableCollection<Treino> Treinos { get; } = new();
 
     [ObservableProperty]
@@ -24,6 +27,9 @@ public partial class MeusTreinosViewModel : ObservableObject
     private bool estaCarregando;
 
     public bool NaoEstaCarregando => !EstaCarregando;
+
+    [ObservableProperty]
+    private bool estaProcessando;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TemTreinos))]
@@ -80,10 +86,87 @@ public partial class MeusTreinosViewModel : ObservableObject
             $"{nameof(Views.MeuTreinoDetalhePage)}?TreinoId={treino.Id}");
     }
 
-    /// <summary>Alterna o favorito e recarrega a lista (recoloca favoritos no topo).</summary>
     public async Task AlternarFavoritoAsync(Treino treino)
     {
         await _treinoRepository.AlternarFavoritoAsync(treino.Id);
+        await CarregarAsync();
+    }
+
+    public async Task EditarAsync(Treino treino)
+    {
+        await Shell.Current.GoToAsync($"{nameof(Views.CriarTreinoPage)}?TreinoId={treino.Id}");
+    }
+
+    public async Task VerHistoricoAsync(Treino treino)
+    {
+        await Shell.Current.GoToAsync($"{nameof(Views.HistoricoTreinoPage)}?TreinoId={treino.Id}");
+    }
+
+    public async Task DuplicarAsync(Treino treino)
+    {
+        var completo = await _treinoRepository.ObterPorIdComDetalhesAsync(treino.Id);
+        if (completo is null)
+            return;
+
+        EstaProcessando = true;
+
+        var copia = TreinoFactory.Duplicar(completo);
+        await _treinoRepository.SalvarAsync(copia);
+
+        EstaProcessando = false;
+
+        await Shell.Current.MostrarInfoAsync(
+            "Treino duplicado!",
+            $"\"{copia.Nome}\" foi adicionado aos seus treinos.");
+
+        await CarregarAsync();
+    }
+
+    public async Task ExportarAsync(Treino treino)
+    {
+        var completo = await _treinoRepository.ObterPorIdComDetalhesAsync(treino.Id);
+        if (completo is null)
+            return;
+
+        EstaProcessando = true;
+        try
+        {
+            var nomeArquivo = string.Join("_", completo.Nome.Split(Path.GetInvalidFileNameChars())) + ".pdf";
+            var bytesPdf = TreinoPdfService.GerarPdfBytes(completo);
+
+            using var stream = new MemoryStream(bytesPdf);
+            var resultado = await FileSaver.Default.SaveAsync(nomeArquivo, stream, CancellationToken.None);
+
+            if (resultado.IsSuccessful)
+                await Shell.Current.MostrarInfoAsync("PDF salvo!", $"O arquivo foi salvo em:\n{resultado.FilePath}");
+            else if (resultado.Exception is not null)
+                await Shell.Current.MostrarInfoAsync("Erro ao exportar", resultado.Exception.Message);
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.MostrarInfoAsync("Erro ao exportar", ex.Message);
+        }
+        finally
+        {
+            EstaProcessando = false;
+        }
+    }
+
+    public async Task ExcluirAsync(Treino treino)
+    {
+        var confirmar = await Shell.Current.MostrarConfirmacaoAsync(
+            "Excluir treino",
+            $"Tem certeza que quer excluir \"{treino.Nome}\"? Essa ação não pode ser desfeita.",
+            "Excluir",
+            "Cancelar");
+
+        if (!confirmar)
+            return;
+
+        EstaProcessando = true;
+        await _treinoRepository.ExcluirAsync(treino.Id);
+        EstaProcessando = false;
+
         await CarregarAsync();
     }
 }

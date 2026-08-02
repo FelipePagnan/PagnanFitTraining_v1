@@ -8,64 +8,50 @@
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Cronômetro"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Cronômetro" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
-    <VerticalStackLayout Padding="24" Spacing="40" VerticalOptions="Center" HorizontalOptions="Center">
+    <VerticalStackLayout Padding="24" Spacing="44"
+                         VerticalOptions="Center" HorizontalOptions="Center"
+                         MaximumWidthRequest="420">
 
-        <Frame WidthRequest="260"
-               HeightRequest="260"
-               CornerRadius="130"
-               Padding="0"
-               BackgroundColor="{StaticResource CardBackground}"
-               BorderColor="{StaticResource Primary}"
-               HasShadow="False"
-               HorizontalOptions="Center">
+        <Border WidthRequest="260" HeightRequest="260"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Primary}"
+                StrokeThickness="3"
+                HorizontalOptions="Center">
+            <Border.StrokeShape>
+                <Ellipse />
+            </Border.StrokeShape>
             <Label Text="{Binding TempoFormatado}"
                    FontSize="40"
                    FontAttributes="Bold"
                    TextColor="White"
                    HorizontalOptions="Center"
                    VerticalOptions="Center" />
-        </Frame>
+        </Border>
 
         <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="24" HorizontalOptions="Center">
 
-            <Frame Grid.Column="0"
-                   WidthRequest="100"
-                   HeightRequest="100"
-                   CornerRadius="50"
-                   Padding="0"
-                   BackgroundColor="{StaticResource CardBackground}"
-                   HasShadow="False">
-                <Button Text="Zerar"
-                        Command="{Binding ZerarCommand}"
-                        BackgroundColor="Transparent"
-                        TextColor="White"
-                        FontSize="14" />
-            </Frame>
+            <Button Grid.Column="0"
+                    Text="Zerar"
+                    Command="{Binding ZerarCommand}"
+                    WidthRequest="96" HeightRequest="96"
+                    CornerRadius="48"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    TextColor="White"
+                    FontSize="14" />
 
-            <Frame Grid.Column="1"
-                   WidthRequest="130"
-                   HeightRequest="130"
-                   CornerRadius="65"
-                   Padding="0"
-                   BackgroundColor="{StaticResource Primary}"
-                   HasShadow="False">
-                <Button Text="{Binding TextoBotaoPrincipal}"
-                        Command="{Binding AlternarExecucaoCommand}"
-                        BackgroundColor="Transparent"
-                        TextColor="White"
-                        FontSize="16"
-                        FontAttributes="Bold" />
-            </Frame>
+            <Button Grid.Column="1"
+                    Text="{Binding TextoBotaoPrincipal}"
+                    Command="{Binding AlternarExecucaoCommand}"
+                    WidthRequest="128" HeightRequest="128"
+                    CornerRadius="64"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontSize="17"
+                    FontAttributes="Bold" />
 
         </Grid>
 

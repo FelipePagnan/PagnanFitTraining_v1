@@ -1,9 +1,5 @@
 namespace PagnanFitTraining.Core.Models;
 
-/// <summary>
-/// Registro de uma execução real de um TreinoDia em uma data específica.
-/// Estrutura já preparada no banco para a v2 (histórico), sem tela no MVP.
-/// </summary>
 public class SessaoTreino
 {
     public int Id { get; set; }
@@ -29,7 +25,6 @@ public class SessaoExercicio
     public int? RepeticoesRealizadas { get; set; }
 }
 
-/// <summary>Um ponto no tempo da evolução de carga de um exercício (não é uma tabela, só um DTO de leitura).</summary>
 public class PontoProgressao
 {
     public DateTime Data { get; set; }

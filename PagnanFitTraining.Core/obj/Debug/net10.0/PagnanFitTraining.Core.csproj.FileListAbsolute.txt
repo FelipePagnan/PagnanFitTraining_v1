@@ -1,0 +1,11 @@
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\bin\Debug\net10.0\PagnanFitTraining.Core.deps.json
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\bin\Debug\net10.0\PagnanFitTraining.Core.dll
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\bin\Debug\net10.0\PagnanFitTraining.Core.pdb
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\obj\Debug\net10.0\PagnanFitTraining.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\obj\Debug\net10.0\PagnanFitTraining.Core.AssemblyInfoInputs.cache
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\obj\Debug\net10.0\PagnanFitTraining.Core.AssemblyInfo.cs
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\obj\Debug\net10.0\PagnanFitTraining.Core.csproj.CoreCompileInputs.cache
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\obj\Debug\net10.0\PagnanFitTraining.Core.dll
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\obj\Debug\net10.0\refint\PagnanFitTraining.Core.dll
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\obj\Debug\net10.0\PagnanFitTraining.Core.pdb
+D:\Estudos\Projetos\Em Criacao\PagnanFitTraining_v1\PagnanFitTraining.Core\obj\Debug\net10.0\ref\PagnanFitTraining.Core.dll

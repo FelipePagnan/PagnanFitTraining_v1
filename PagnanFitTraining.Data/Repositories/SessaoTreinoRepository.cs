@@ -19,9 +19,6 @@ public class SessaoTreinoRepository : ISessaoTreinoRepository
 
         var hoje = DateTime.UtcNow.Date;
 
-        // Já existe uma sessão de hoje pra esse dia de treino? Se sim, e ainda não
-        // está completa, retoma ela em vez de criar outra (evita duplicar ao reabrir
-        // a tela sem querer).
         var sessaoExistente = await db.SessoesTreino
             .AsNoTracking()
             .Include(s => s.Exercicios)

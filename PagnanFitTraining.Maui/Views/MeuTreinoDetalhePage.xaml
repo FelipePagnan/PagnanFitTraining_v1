@@ -9,148 +9,107 @@
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Meu treino"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Meu treino" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Ações" Clicked="OnAcoesClicked" />
+    </ContentPage.ToolbarItems>
 
     <Grid>
 
         <ActivityIndicator IsRunning="{Binding EstaCarregando}"
-                            IsVisible="{Binding EstaCarregando}"
-                            VerticalOptions="Center"
-                            HorizontalOptions="Center" />
+                           IsVisible="{Binding EstaCarregando}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
 
         <ScrollView IsVisible="{Binding NaoEstaCarregando}">
-            <VerticalStackLayout Padding="20" Spacing="16">
+            <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="600" HorizontalOptions="Fill">
 
-                <Label Text="{Binding Treino.Nome}"
-                       FontSize="24"
-                       FontAttributes="Bold" />
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Border Grid.Column="0"
+                            WidthRequest="52" HeightRequest="48"
+                            BackgroundColor="{StaticResource AvatarTint}"
+                            Stroke="Transparent" StrokeThickness="0"
+                            VerticalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Label Text="{Binding Treino.FrequenciaSemanal, StringFormat='{0}x'}"
+                               FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource AvatarTextForte}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
 
-                <Label Text="{Binding Treino.FrequenciaSemanal, StringFormat='{0}x por semana'}"
-                       FontSize="14"
-                       TextColor="Gray" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="{Binding Treino.Nome}" FontSize="22" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="{Binding Treino.FrequenciaSemanal, StringFormat='{0}x por semana'}"
+                               FontSize="14" TextColor="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                </Grid>
 
-                <CollectionView ItemsSource="{Binding Treino.Dias}">
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
-                    </CollectionView.ItemsLayout>
-                    <CollectionView.ItemTemplate>
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Treino.Dias}" Spacing="12">
+                    <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="models:TreinoDia">
-                            <Frame BackgroundColor="{StaticResource CardBackground}"
-                                   CornerRadius="14"
-                                   Padding="16"
-                                   HasShadow="False">
-                                <VerticalStackLayout Spacing="8">
-                                    <Label Text="{Binding Titulo}"
-                                           FontSize="16"
-                                           FontAttributes="Bold"
-                                           TextColor="White" />
+                            <Border Style="{StaticResource CardBorder}">
+                                <VerticalStackLayout Spacing="10">
 
-                                    <CollectionView ItemsSource="{Binding Exercicios}">
-                                        <CollectionView.ItemTemplate>
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                        <Border Grid.Column="0"
+                                                WidthRequest="40" HeightRequest="40"
+                                                BackgroundColor="{StaticResource AvatarTint}"
+                                                Stroke="Transparent" StrokeThickness="0"
+                                                VerticalOptions="Center">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="10" />
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding Letra}"
+                                                   FontSize="16" FontAttributes="Bold"
+                                                   TextColor="{StaticResource AvatarTextForte}"
+                                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                            <Label Text="{Binding Letra, StringFormat='Treino {0}'}"
+                                                   FontSize="15" FontAttributes="Bold"
+                                                   TextColor="{StaticResource AccentText}" />
+                                            <Label Text="{Binding Titulo}"
+                                                   FontSize="13" TextColor="{StaticResource MutedText}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Exercicios}" Spacing="0">
+                                        <BindableLayout.ItemTemplate>
                                             <DataTemplate x:DataType="models:TreinoExercicio">
-                                                <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                                                <Grid ColumnDefinitions="*,Auto" Padding="0,5">
                                                     <Label Grid.Column="0"
                                                            Text="{Binding Exercicio.Nome}"
-                                                           TextColor="White"
-                                                           Opacity="0.85"
-                                                           FontSize="14" />
+                                                           TextColor="White" Opacity="0.85" FontSize="14"
+                                                           VerticalOptions="Center" />
                                                     <Label Grid.Column="1"
                                                            Text="{Binding SeriesRepeticoesTexto}"
-                                                           TextColor="White"
-                                                           Opacity="0.6"
-                                                           FontSize="13" />
+                                                           TextColor="{StaticResource MutedText}" FontSize="13"
+                                                           VerticalOptions="Center" />
                                                 </Grid>
                                             </DataTemplate>
-                                        </CollectionView.ItemTemplate>
-                                    </CollectionView>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
 
-                                    <Button Text="▶ Executar este dia"
+                                    <Button Text="▶  Executar este dia"
                                             Clicked="OnExecutarDiaClicked"
-                                            HorizontalOptions="Center"
-                                            MaximumWidthRequest="260"
+                                            HorizontalOptions="Fill"
                                             FontAttributes="Bold"
-                                            Margin="0,8,0,0" />
+                                            Margin="0,4,0,0" />
                                 </VerticalStackLayout>
-                            </Frame>
+                            </Border>
                         </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
 
-                <!-- Barra de ações rápidas -->
-                <Frame BackgroundColor="{StaticResource CardBackground}"
-                       CornerRadius="16"
-                       Padding="4"
-                       HasShadow="False"
-                       Margin="0,8,0,0">
-                    <Grid ColumnDefinitions="*,Auto,*,Auto,*,Auto,*">
-
-                        <VerticalStackLayout Grid.Column="0" Spacing="4" Padding="4,12">
-                            <VerticalStackLayout.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding EditarTreinoCommand}" />
-                            </VerticalStackLayout.GestureRecognizers>
-                            <Label Text="✏️" FontSize="20" HorizontalOptions="Center" />
-                            <Label Text="Editar" FontSize="12" TextColor="White" Opacity="0.85" HorizontalOptions="Center" />
-                        </VerticalStackLayout>
-
-                        <BoxView Grid.Column="1" WidthRequest="1" Color="White" Opacity="0.12" Margin="0,10" />
-
-                        <VerticalStackLayout Grid.Column="2" Spacing="4" Padding="4,12">
-                            <VerticalStackLayout.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding VerHistoricoCommand}" />
-                            </VerticalStackLayout.GestureRecognizers>
-                            <Label Text="🕓" FontSize="20" HorizontalOptions="Center" />
-                            <Label Text="Histórico" FontSize="12" TextColor="White" Opacity="0.85" HorizontalOptions="Center" />
-                        </VerticalStackLayout>
-
-                        <BoxView Grid.Column="3" WidthRequest="1" Color="White" Opacity="0.12" Margin="0,10" />
-
-                        <VerticalStackLayout Grid.Column="4" Spacing="4" Padding="4,12">
-                            <VerticalStackLayout.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding DuplicarTreinoCommand}" />
-                            </VerticalStackLayout.GestureRecognizers>
-                            <Label Text="📑" FontSize="20" HorizontalOptions="Center" />
-                            <Label Text="Duplicar" FontSize="12" TextColor="White" Opacity="0.85" HorizontalOptions="Center" />
-                        </VerticalStackLayout>
-
-                        <BoxView Grid.Column="5" WidthRequest="1" Color="White" Opacity="0.12" Margin="0,10" />
-
-                        <VerticalStackLayout Grid.Column="6" Spacing="4" Padding="4,12">
-                            <VerticalStackLayout.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ExportarTreinoCommand}" />
-                            </VerticalStackLayout.GestureRecognizers>
-                            <Label Text="📤" FontSize="20" HorizontalOptions="Center" />
-                            <Label Text="Exportar" FontSize="12" TextColor="White" Opacity="0.85" HorizontalOptions="Center" />
-                        </VerticalStackLayout>
-
-                    </Grid>
-                </Frame>
-
-                <ActivityIndicator IsRunning="{Binding EstaDuplicando}"
-                                    IsVisible="{Binding EstaDuplicando}" />
-
-                <ActivityIndicator IsRunning="{Binding EstaExportando}"
-                                    IsVisible="{Binding EstaExportando}" />
-
-                <!-- Ação destrutiva: discreta, não compete visualmente com o resto da tela -->
-                <Button Text="🗑  Excluir treino"
-                        Command="{Binding ExcluirTreinoCommand}"
-                        BackgroundColor="Transparent"
-                        TextColor="#FF6B6B"
-                        FontSize="14"
-                        FontAttributes="Bold"
-                        HorizontalOptions="Center"
-                        Margin="0,16,0,0" />
-
-                <ActivityIndicator IsRunning="{Binding EstaExcluindo}"
-                                    IsVisible="{Binding EstaExcluindo}" />
+                <ActivityIndicator IsRunning="{Binding EstaDuplicando}" IsVisible="{Binding EstaDuplicando}" />
+                <ActivityIndicator IsRunning="{Binding EstaExportando}" IsVisible="{Binding EstaExportando}" />
+                <ActivityIndicator IsRunning="{Binding EstaExcluindo}" IsVisible="{Binding EstaExcluindo}" />
 
             </VerticalStackLayout>
         </ScrollView>

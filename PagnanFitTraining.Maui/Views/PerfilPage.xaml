@@ -2,7 +2,9 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:local="clr-namespace:PagnanFitTraining.Maui"
              xmlns:models="clr-namespace:PagnanFitTraining.Core.Models;assembly=PagnanFitTraining.Core"
+             xmlns:controls="clr-namespace:PagnanFitTraining.Maui.Controls"
              x:Class="PagnanFitTraining.Maui.Views.PerfilPage"
              x:Name="PageRoot"
              x:DataType="vm:PerfilViewModel"
@@ -12,95 +14,100 @@
 
     <Grid Padding="24" RowDefinitions="*,Auto,*">
 
-        <!-- ===================== LISTA DE PERFIS ===================== -->
         <VerticalStackLayout Grid.Row="1"
-                              Spacing="16"
-                              VerticalOptions="Center"
-                              IsVisible="{Binding ExibindoLista}">
+                             Spacing="16"
+                             VerticalOptions="Center"
+                             MaximumWidthRequest="440"
+                             HorizontalOptions="Fill"
+                             IsVisible="{Binding ExibindoLista}">
 
-            <Label Text="💪 Pagnan Fit Training"
-                   FontSize="34"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center" />
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Label FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.FitnessCenter}" FontSize="30" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                <Label Text="Pagnan Fit Training" Style="{StaticResource HeroTitle}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Label Text="Quem está treinando hoje?" Style="{StaticResource HeroSubtitle}" Margin="0,0,0,8" />
 
-            <Label Text="Quem está treinando hoje?"
-                   FontSize="16"
-                   TextColor="Gray"
-                   HorizontalOptions="Center"
-                   Margin="0,0,0,8" />
-
-            <CollectionView ItemsSource="{Binding Perfis}"
-                             SelectionMode="None">
+            <CollectionView ItemsSource="{Binding Perfis}" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:Usuario">
-                        <Border StrokeShape="RoundRectangle 12"
-                                Margin="0,4"
-                                Padding="16,12">
+                        <Border Style="{StaticResource CardBorder}">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
                                     Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.SelecionarPerfilCommand}"
                                     CommandParameter="{Binding .}" />
                             </Border.GestureRecognizers>
-                            <HorizontalStackLayout Spacing="12">
-                                <Label Text="👤" FontSize="22" VerticalOptions="Center" />
-                                <Label Text="{Binding Nome}"
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <controls:AvatarView Grid.Column="0" Texto="{Binding Nome}" VerticalOptions="Center" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding Nome}"
                                        FontSize="17"
                                        FontAttributes="Bold"
+                                       TextColor="White"
                                        VerticalOptions="Center" />
-                            </HorizontalStackLayout>
+                                <Label Grid.Column="2"
+                                       FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.ChevronRight}"
+                                       FontSize="24"
+                                       TextColor="{StaticResource AccentText}"
+                                       VerticalOptions="Center" />
+                            </Grid>
                         </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <Button Text="+ Adicionar perfil"
+            <Button Text="Adicionar perfil"
                     Command="{Binding MostrarFormularioCriacaoCommand}"
                     IsVisible="{Binding PodeAdicionarPerfil}"
-                    HorizontalOptions="Center"
-                    MaximumWidthRequest="340" />
+                    HorizontalOptions="Fill"
+                    Margin="0,4,0,0" />
 
             <Label Text="Este dispositivo já tem o máximo de 5 perfis."
-                   TextColor="Gray"
+                   TextColor="{StaticResource MutedText}"
                    FontSize="13"
                    HorizontalOptions="Center"
                    IsVisible="{Binding LimiteDePerfilAtingido}" />
 
             <ActivityIndicator IsRunning="{Binding EstaCarregando}"
-                                IsVisible="{Binding EstaCarregando}" />
+                               IsVisible="{Binding EstaCarregando}" />
 
         </VerticalStackLayout>
 
-        <!-- ===================== FORMULÁRIO DE CRIAÇÃO ===================== -->
         <VerticalStackLayout Grid.Row="1"
-                              Spacing="16"
-                              VerticalOptions="Center"
-                              IsVisible="{Binding ExibindoFormularioCriacao}">
+                             Spacing="16"
+                             VerticalOptions="Center"
+                             MaximumWidthRequest="440"
+                             HorizontalOptions="Fill"
+                             IsVisible="{Binding ExibindoFormularioCriacao}">
 
-            <Label Text="💪 Pagnan Fit Training"
-                   FontSize="34"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center" />
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Label FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.FitnessCenter}" FontSize="30" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                <Label Text="Pagnan Fit Training" Style="{StaticResource HeroTitle}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Label Text="Crie um novo perfil" Style="{StaticResource HeroSubtitle}" Margin="0,0,0,16" />
 
-            <Label Text="Crie um novo perfil"
-                   FontSize="16"
-                   TextColor="Gray"
-                   HorizontalOptions="Center"
-                   Margin="0,0,0,24" />
+            <Border Style="{StaticResource FieldBorder}">
+                <Entry Placeholder="Nome do perfil"
+                       Text="{Binding Nome}"
+                       BackgroundColor="Transparent" />
+            </Border>
 
-            <Entry Placeholder="Nome do perfil"
-                   Text="{Binding Nome}" />
-
-            <Entry Placeholder="PIN de 4 dígitos"
-                   Text="{Binding Pin}"
-                   Keyboard="Numeric"
-                   IsPassword="True"
-                   MaxLength="4" />
+            <Border Style="{StaticResource FieldBorder}">
+                <Entry Placeholder="PIN de 4 dígitos"
+                       Text="{Binding Pin}"
+                       Keyboard="Numeric"
+                       IsPassword="True"
+                       MaxLength="4"
+                       BackgroundColor="Transparent" />
+            </Border>
 
             <VerticalStackLayout Spacing="8">
-                <Label Text="Gênero (opcional)" FontSize="13" TextColor="Gray" />
+                <Label Text="Gênero" FontSize="13" TextColor="{StaticResource MutedText}" />
                 <HorizontalStackLayout Spacing="16"
-                                        RadioButtonGroup.GroupName="Genero"
-                                        RadioButtonGroup.SelectedValue="{Binding GeneroSelecionado}">
+                                       RadioButtonGroup.GroupName="Genero"
+                                       RadioButtonGroup.SelectedValue="{Binding GeneroSelecionado}">
                     <RadioButton Content="Masculino" Value="Masculino" />
                     <RadioButton Content="Feminino" Value="Feminino" />
                     <RadioButton Content="Não declarar" Value="NaoDeclarado" />
@@ -114,58 +121,68 @@
 
             <Button Text="Criar perfil"
                     Command="{Binding CriarPerfilCommand}"
-                    HorizontalOptions="Center"
-                    MaximumWidthRequest="340"
-                    Margin="0,16,0,0" />
+                    HorizontalOptions="Fill"
+                    Margin="0,8,0,0" />
 
             <Button Text="Cancelar"
                     Command="{Binding CancelarCriacaoCommand}"
                     IsVisible="{Binding TemPerfis}"
                     BackgroundColor="Transparent"
-                    TextColor="Gray"
+                    TextColor="{StaticResource MutedText}"
                     FontSize="14"
                     HorizontalOptions="Center" />
 
             <ActivityIndicator IsRunning="{Binding EstaCarregando}"
-                                IsVisible="{Binding EstaCarregando}" />
+                               IsVisible="{Binding EstaCarregando}" />
 
         </VerticalStackLayout>
 
-        <!-- ===================== OVERLAY: CONFIRMAR PIN ===================== -->
         <Grid Grid.Row="0" Grid.RowSpan="3"
               BackgroundColor="#CC000000"
               IsVisible="{Binding PedindoPin}">
 
-            <Border StrokeShape="RoundRectangle 16"
+            <Border Style="{StaticResource CardBorder}"
                     Padding="24"
                     VerticalOptions="Center"
                     HorizontalOptions="Center"
-                    WidthRequest="300"
-                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+                    WidthRequest="300">
                 <VerticalStackLayout Spacing="12">
 
-                    <Label Text="{Binding PerfilParaLogin.Nome, StringFormat='Olá, {0} 👋'}"
-                           FontSize="18"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Center" />
+                    <controls:AvatarView Texto="{Binding PerfilParaLogin.Nome}" HorizontalOptions="Center" />
+
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="{Binding PerfilParaLogin.Nome, StringFormat='Olá, {0}'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               VerticalOptions="Center" />
+                        <Label FontFamily="MaterialSymbols"
+                               Text="{x:Static local:AppIcons.WavingHand}"
+                               FontSize="18"
+                               TextColor="#F5C33B"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
 
                     <Label Text="Digite seu PIN"
-                           TextColor="Gray"
+                           TextColor="{StaticResource MutedText}"
                            HorizontalOptions="Center" />
 
-                    <Entry Placeholder="••••"
-                           Text="{Binding PinLogin}"
-                           Keyboard="Numeric"
-                           IsPassword="True"
-                           MaxLength="4"
-                           HorizontalTextAlignment="Center" />
+                    <Border Style="{StaticResource FieldBorder}">
+                        <Entry Placeholder="••••"
+                               Text="{Binding PinLogin}"
+                               Keyboard="Numeric"
+                               IsPassword="True"
+                               MaxLength="4"
+                               HorizontalTextAlignment="Center"
+                               BackgroundColor="Transparent" />
+                    </Border>
 
                     <Label Text="{Binding MensagemErroLogin}"
                            TextColor="Red"
                            IsVisible="{Binding TemErroLogin}"
                            HorizontalOptions="Center" />
 
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
                         <Button Grid.Column="0"
                                 Text="Entrar"
                                 Command="{Binding ConfirmarLoginCommand}" />
@@ -173,7 +190,8 @@
                         <Button Grid.Column="1"
                                 Text="Cancelar"
                                 Command="{Binding CancelarLoginCommand}"
-                                BackgroundColor="Transparent" />
+                                BackgroundColor="Transparent"
+                                TextColor="{StaticResource MutedText}" />
                     </Grid>
 
                 </VerticalStackLayout>

@@ -2,115 +2,137 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:PagnanFitTraining.Maui.ViewModels"
+             xmlns:local="clr-namespace:PagnanFitTraining.Maui"
              x:Class="PagnanFitTraining.Maui.Views.ExecutarTreinoPage"
              x:DataType="vm:ExecutarTreinoViewModel"
              Title="Executar treino">
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Executar treino"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Executar treino" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
     <Grid>
 
         <ActivityIndicator IsRunning="{Binding EstaCarregando}"
-                            IsVisible="{Binding EstaCarregando}"
-                            VerticalOptions="Center"
-                            HorizontalOptions="Center" />
+                           IsVisible="{Binding EstaCarregando}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
 
         <ScrollView IsVisible="{Binding NaoEstaCarregando}">
-            <VerticalStackLayout Padding="20" Spacing="16">
+            <VerticalStackLayout Padding="20" Spacing="14" MaximumWidthRequest="600" HorizontalOptions="Fill">
 
-                <Label Text="{Binding TituloDia}"
-                       FontSize="22"
-                       FontAttributes="Bold" />
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding TituloDia}" FontSize="22" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Marque cada exercício ao terminar"
+                           FontSize="12" TextColor="{StaticResource MutedText}" />
+                </VerticalStackLayout>
 
-                <Frame IsVisible="{Binding TimerAtivo}"
-                       BackgroundColor="{StaticResource Primary}"
-                       CornerRadius="14"
-                       Padding="16"
-                       HasShadow="False">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="Descanso" FontSize="13" TextColor="White" Opacity="0.85" />
-                            <Label Text="{Binding TempoFormatado}" FontSize="30" FontAttributes="Bold" TextColor="White" />
+                <Border IsVisible="{Binding TimerAtivo}"
+                        BackgroundColor="{StaticResource Primary}"
+                        Stroke="Transparent" StrokeThickness="0"
+                        Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Timer}" FontSize="26" TextColor="White" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="DESCANSO" FontSize="11" TextColor="White" Opacity="0.85" />
+                            <Label Text="{Binding TempoFormatado}" FontSize="28" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
-
-                        <Button Grid.Column="1"
+                        <Button Grid.Column="2"
                                 Text="Parar"
                                 Command="{Binding PararDescansoCommand}"
                                 BackgroundColor="Transparent"
                                 TextColor="White"
+                                BorderColor="White"
+                                BorderWidth="1"
+                                CornerRadius="20"
                                 VerticalOptions="Center" />
                     </Grid>
-                </Frame>
+                </Border>
 
                 <CollectionView ItemsSource="{Binding Itens}">
                     <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="11" />
                     </CollectionView.ItemsLayout>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="vm:ItemExecucaoViewModel">
-                            <Frame BackgroundColor="{StaticResource CardBackground}"
-                                   CornerRadius="14"
-                                   Padding="16"
-                                   HasShadow="False">
-                                <VerticalStackLayout Spacing="10">
+                            <Border Style="{StaticResource CardBorder}">
+                                <VerticalStackLayout Spacing="12">
 
-                                    <Grid ColumnDefinitions="*,Auto">
-                                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                                            <Label Text="{Binding NomeExercicio}"
-                                                   FontSize="16"
-                                                   FontAttributes="Bold"
-                                                   TextColor="White" />
-                                            <Label Text="{Binding AlvoTexto}"
-                                                   FontSize="12"
-                                                   TextColor="White"
-                                                   Opacity="0.6" />
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                            <Label Text="{Binding NomeExercicio}" FontSize="15"
+                                                   FontAttributes="Bold" TextColor="White" />
+                                            <Label Text="{Binding AlvoTexto}" FontSize="12"
+                                                   TextColor="{StaticResource MutedText}" />
                                         </VerticalStackLayout>
 
-                                        <CheckBox Grid.Column="1"
-                                                  IsChecked="{Binding Concluido}"
-                                                  VerticalOptions="Center"
-                                                  CheckedChanged="OnConcluidoChanged" />
+                                        <Border Grid.Column="1"
+                                                WidthRequest="28" HeightRequest="28"
+                                                BackgroundColor="Transparent"
+                                                Stroke="#4A4A55" StrokeThickness="2"
+                                                VerticalOptions="Center">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="14" />
+                                            </Border.StrokeShape>
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnConcluidoTapped" />
+                                            </Border.GestureRecognizers>
+                                            <Label FontFamily="MaterialSymbols" Text="{x:Static local:AppIcons.Check}" FontSize="15" FontAttributes="Bold" TextColor="White"
+                                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                                   IsVisible="{Binding Concluido}" />
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding Concluido}" Value="True">
+                                                    <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                                    <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                        </Border>
                                     </Grid>
 
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                                        <VerticalStackLayout Grid.Column="0" Spacing="2">
-                                            <Label Text="Carga (kg)" FontSize="11" TextColor="White" Opacity="0.5" />
-                                            <Entry Placeholder="ex: 20"
-                                                   Text="{Binding CargaTexto}"
-                                                   Keyboard="Numeric"
-                                                   TextColor="White"
-                                                   Unfocused="OnCampoAlterado" />
+                                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                            <Label Text="Carga (kg)" FontSize="11" TextColor="{StaticResource MutedText}" />
+                                            <Border Style="{StaticResource FieldBorder}">
+                                                <Entry Placeholder="ex: 20"
+                                                       Text="{Binding CargaTexto}"
+                                                       Keyboard="Numeric"
+                                                       BackgroundColor="Transparent"
+                                                       Unfocused="OnCampoAlterado" />
+                                            </Border>
                                         </VerticalStackLayout>
-                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
-                                            <Label Text="Repetições" FontSize="11" TextColor="White" Opacity="0.5" />
-                                            <Entry Placeholder="ex: 12"
-                                                   Text="{Binding RepeticoesTexto}"
-                                                   Keyboard="Numeric"
-                                                   TextColor="White"
-                                                   Unfocused="OnCampoAlterado" />
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                            <Label Text="Repetições" FontSize="11" TextColor="{StaticResource MutedText}" />
+                                            <Border Style="{StaticResource FieldBorder}">
+                                                <Entry Placeholder="ex: 12"
+                                                       Text="{Binding RepeticoesTexto}"
+                                                       Keyboard="Numeric"
+                                                       BackgroundColor="Transparent"
+                                                       Unfocused="OnCampoAlterado" />
+                                            </Border>
                                         </VerticalStackLayout>
                                     </Grid>
 
                                 </VerticalStackLayout>
-                            </Frame>
+
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Concluido}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                        <Setter Property="StrokeThickness" Value="1" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
 
                 <Button Text="Finalizar treino"
                         Command="{Binding FinalizarCommand}"
-                        HorizontalOptions="Center"
-                        MaximumWidthRequest="340"
+                        HorizontalOptions="Fill"
                         Margin="0,8,0,0" />
 
             </VerticalStackLayout>

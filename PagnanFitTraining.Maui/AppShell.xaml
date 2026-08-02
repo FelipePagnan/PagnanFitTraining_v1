@@ -17,22 +17,18 @@
         Route="MainPage"
         FlyoutItemIsVisible="False" />
     <ShellContent
-        Title="⚙️  Configurações"
+        Title="Configurações"
         ContentTemplate="{DataTemplate views:ConfiguracoesPage}"
         Route="ConfiguracoesPage"
         FlyoutItemIsVisible="False" />
     <ShellContent
-        Title="⏲️  Cronômetro"
+        Title="Cronômetro"
         ContentTemplate="{DataTemplate views:CronometroPage}"
         Route="CronometroPage"
         FlyoutItemIsVisible="False" />
 
-    <MenuItem Text="🏠  Início"
-              Clicked="OnInicioClicked" />
-    <MenuItem Text="⚙️  Configurações"
-              Clicked="OnConfiguracoesClicked" />
-    <MenuItem Text="⏲️  Cronômetro"
-              Clicked="OnCronometroClicked" />
-    <MenuItem Text="🔀  Trocar de perfil"
-              Clicked="OnTrocarPerfilClicked" />
+    <MenuItem Text="🏠 Início" Clicked="OnInicioClicked" />
+    <MenuItem Text="⚙️ Configurações" Clicked="OnConfiguracoesClicked" />
+    <MenuItem Text="⏱️ Cronômetro" Clicked="OnCronometroClicked" />
+    <MenuItem Text="🔀 Trocar de perfil" Clicked="OnTrocarPerfilClicked" />
 </Shell>

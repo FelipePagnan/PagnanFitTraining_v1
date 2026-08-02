@@ -70,7 +70,6 @@ public partial class ModeloTreinoDetalheViewModel : ObservableObject
             "Treino adicionado!",
             $"\"{treino.Nome}\" foi adicionado aos seus treinos.");
 
-        // Volta para a Home (raiz do Shell)
         await Shell.Current.GoToAsync("//MainPage");
     }
 }

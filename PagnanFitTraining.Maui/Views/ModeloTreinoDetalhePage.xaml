@@ -9,82 +9,80 @@
 
     <Shell.TitleView>
         <Grid HorizontalOptions="Fill">
-            <Label Text="Detalhes do treino"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Primary}"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center" />
+            <Label Text="Detalhes do treino" Style="{StaticResource PageTitle}" />
         </Grid>
     </Shell.TitleView>
 
     <Grid>
 
         <ActivityIndicator IsRunning="{Binding EstaCarregando}"
-                            IsVisible="{Binding EstaCarregando}"
-                            VerticalOptions="Center"
-                            HorizontalOptions="Center" />
+                           IsVisible="{Binding EstaCarregando}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
 
         <ScrollView IsVisible="{Binding NaoEstaCarregando}">
-            <VerticalStackLayout Padding="20" Spacing="16">
+            <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="600" HorizontalOptions="Fill">
 
-                <Label Text="{Binding Modelo.Nome}"
-                       FontSize="24"
-                       FontAttributes="Bold" />
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Border Grid.Column="0"
+                            WidthRequest="52" HeightRequest="48"
+                            BackgroundColor="{StaticResource AvatarTint}"
+                            Stroke="Transparent" StrokeThickness="0"
+                            VerticalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Label Text="{Binding Modelo.FrequenciaSemanal, StringFormat='{0}x'}"
+                               FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource AvatarTextForte}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
 
-                <Label Text="{Binding Modelo.FrequenciaSemanal, StringFormat='{0}x por semana'}"
-                       FontSize="14"
-                       TextColor="Gray" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="{Binding Modelo.Nome}" FontSize="22" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="{Binding Modelo.FrequenciaSemanal, StringFormat='{0}x por semana'}"
+                               FontSize="14" TextColor="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                </Grid>
 
-                <CollectionView ItemsSource="{Binding Modelo.Dias}">
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
-                    </CollectionView.ItemsLayout>
-                    <CollectionView.ItemTemplate>
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Modelo.Dias}" Spacing="12">
+                    <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="models:ModeloTreinoDia">
-                            <Frame BackgroundColor="#2E2E38"
-                                   CornerRadius="14"
-                                   Padding="16"
-                                   HasShadow="False">
+                            <Border Style="{StaticResource CardBorder}">
                                 <VerticalStackLayout Spacing="8">
                                     <Label Text="{Binding Titulo}"
-                                           FontSize="16"
-                                           FontAttributes="Bold"
-                                           TextColor="White" />
+                                           FontSize="16" FontAttributes="Bold"
+                                           TextColor="{StaticResource AccentText}" />
 
-                                    <CollectionView ItemsSource="{Binding Exercicios}">
-                                        <CollectionView.ItemTemplate>
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Exercicios}" Spacing="0">
+                                        <BindableLayout.ItemTemplate>
                                             <DataTemplate x:DataType="models:ModeloTreinoExercicio">
-                                                <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                                                <Grid ColumnDefinitions="*,Auto" Padding="0,5">
                                                     <Label Grid.Column="0"
                                                            Text="{Binding Exercicio.Nome}"
-                                                           TextColor="White"
-                                                           Opacity="0.85"
-                                                           FontSize="14" />
+                                                           TextColor="White" Opacity="0.85" FontSize="14"
+                                                           VerticalOptions="Center" />
                                                     <Label Grid.Column="1"
                                                            Text="{Binding SeriesRepeticoesTexto}"
-                                                           TextColor="White"
-                                                           Opacity="0.6"
-                                                           FontSize="13" />
+                                                           TextColor="{StaticResource MutedText}" FontSize="13"
+                                                           VerticalOptions="Center" />
                                                 </Grid>
                                             </DataTemplate>
-                                        </CollectionView.ItemTemplate>
-                                    </CollectionView>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
                                 </VerticalStackLayout>
-                            </Frame>
+                            </Border>
                         </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
 
                 <Button Text="Usar este treino"
                         Command="{Binding UsarEsteTreinoCommand}"
-                        HorizontalOptions="Center"
-                        MaximumWidthRequest="340"
+                        HorizontalOptions="Fill"
                         Margin="0,12,0,0" />
 
                 <ActivityIndicator IsRunning="{Binding EstaSalvando}"
-                                    IsVisible="{Binding EstaSalvando}" />
+                                   IsVisible="{Binding EstaSalvando}" />
 
             </VerticalStackLayout>
         </ScrollView>

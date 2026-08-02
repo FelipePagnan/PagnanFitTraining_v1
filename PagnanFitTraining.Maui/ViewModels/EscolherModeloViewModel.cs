@@ -1,16 +1,61 @@
 using System.Collections.ObjectModel;
-using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using PagnanFitTraining.Core.Interfaces;
 using PagnanFitTraining.Core.Models;
 
 namespace PagnanFitTraining.Maui.ViewModels;
+
+public class ModeloCardItem
+{
+    public ModeloTreino Modelo { get; }
+    public string Nome => Modelo.Nome;
+    public string Split { get; }
+    public string Subtitulo { get; }
+
+    public ModeloCardItem(ModeloTreino modelo)
+    {
+        Modelo = modelo;
+        Split = ConstruirSplit(modelo.FrequenciaSemanal, modelo.Dias.Count);
+        Subtitulo = ConstruirSubtitulo(modelo);
+    }
+
+    private static string ConstruirSplit(int frequencia, int totalDias)
+    {
+        var n = totalDias > 0 ? totalDias : frequencia;
+        n = Math.Clamp(n, 1, 6);
+
+        var letras = new char[n];
+        for (var i = 0; i < n; i++)
+            letras[i] = (char)('A' + i);
+
+        return new string(letras);
+    }
+
+    private static string ConstruirSubtitulo(ModeloTreino modelo)
+    {
+        var freq = $"{modelo.FrequenciaSemanal}x por semana";
+
+        var objetivo = modelo.Objetivo switch
+        {
+            ObjetivoTreino.Hipertrofia => "Hipertrofia",
+            ObjetivoTreino.Forca => "Força",
+            ObjetivoTreino.ResistenciaMuscular => "Resistência muscular",
+            ObjetivoTreino.Emagrecimento => "Emagrecimento",
+            _ => null
+        };
+
+        return objetivo is null ? freq : $"{objetivo} · {freq}";
+    }
+}
 
 [QueryProperty(nameof(Categoria), "Categoria")]
 [QueryProperty(nameof(Nivel), "Nivel")]
 [QueryProperty(nameof(Objetivo), "Objetivo")]
 public partial class EscolherModeloViewModel : ObservableObject
 {
+    private const string ValorTodos = "\u0001todos";
+
     private readonly IModeloTreinoRepository _modeloTreinoRepository;
 
     [ObservableProperty]
@@ -21,7 +66,6 @@ public partial class EscolherModeloViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(Trilha))]
     private string nivel = string.Empty;
 
-    // Vem vazio quando a categoria não se divide por objetivo (ex: Treinos Especiais).
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Trilha))]
     private string objetivo = string.Empty;
@@ -32,15 +76,16 @@ public partial class EscolherModeloViewModel : ObservableObject
             ? $"{RotulosHelper.Categoria(Categoria)}  ›  {RotulosHelper.Nivel(Nivel)}"
             : $"{RotulosHelper.Categoria(Categoria)}  ›  {RotulosHelper.Nivel(Nivel)}  ›  {RotulosHelper.Objetivo(Objetivo)}";
 
-    private List<NivelHeaderItem> _grupos = new();
+    private List<ModeloTreino> _todosModelos = new();
+    private string _nivelSelecionado = ValorTodos;
+    private bool _agruparPorNivel;
 
-    /// <summary>
-    /// Lista "achatada" exibida na tela. No modo filtrado normal, só tem
-    /// ModeloTreino. No modo "Todos os treinos disponíveis" (Nivel vazio),
-    /// vem com cabeçalhos de nível (NivelHeaderItem) intercalados — só entram
-    /// na lista os modelos dos grupos que estiverem expandidos.
-    /// </summary>
+    public ObservableCollection<ChipFiltro> Chips { get; } = new();
+
     public ObservableCollection<object> Itens { get; } = new();
+
+    [ObservableProperty]
+    private bool exibirChips;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(NaoEstaCarregando))]
@@ -64,14 +109,11 @@ public partial class EscolherModeloViewModel : ObservableObject
         EstaCarregando = true;
 
         var categoriaEnum = Enum.Parse<CategoriaTreino>(Categoria);
-        var agruparPorNivel = string.IsNullOrEmpty(Nivel);
+        _agruparPorNivel = string.IsNullOrEmpty(Nivel);
 
-        List<ModeloTreino> modelos;
-
-        if (agruparPorNivel)
+        if (_agruparPorNivel)
         {
-            // Veio do atalho "Todos os treinos disponíveis": sem filtro de nível/objetivo.
-            modelos = await _modeloTreinoRepository.ListarPorCategoriaAsync(categoriaEnum);
+            _todosModelos = await _modeloTreinoRepository.ListarPorCategoriaAsync(categoriaEnum);
         }
         else
         {
@@ -80,64 +122,87 @@ public partial class EscolherModeloViewModel : ObservableObject
                 ? null
                 : Enum.Parse<ObjetivoTreino>(Objetivo);
 
-            modelos = await _modeloTreinoRepository.ListarPorFiltroAsync(categoriaEnum, nivelEnum, objetivoEnum);
+            _todosModelos = await _modeloTreinoRepository.ListarPorFiltroAsync(categoriaEnum, nivelEnum, objetivoEnum);
         }
 
-        if (agruparPorNivel)
-        {
-            // Agrupa em 3 seções fixas — Iniciante, Intermediário, Avançado — nessa ordem.
-            // Começam todas expandidas (mostrando tudo), mas o usuário pode recolher.
-            _grupos = modelos
-                .GroupBy(m => m.Nivel)
-                .OrderBy(g => (int)g.Key)
-                .Select(g => new NivelHeaderItem(
-                    RotulosHelper.Nivel(g.Key.ToString()),
-                    g.OrderBy(m => m.FrequenciaSemanal).ToList()))
-                .ToList();
-        }
-        else
-        {
-            _grupos = new List<NivelHeaderItem>();
-        }
+        ExibirChips = _agruparPorNivel;
+        if (_agruparPorNivel)
+            MontarChips();
 
-        AtualizarItensExibidos(modelos, agruparPorNivel);
+        AplicarFiltro();
 
-        ListaVazia = modelos.Count == 0;
+        ListaVazia = _todosModelos.Count == 0;
         EstaCarregando = false;
     }
 
-    private void AtualizarItensExibidos(List<ModeloTreino> modelosSemAgrupar, bool agruparPorNivel)
+    private void MontarChips()
+    {
+        var selecionadoAtual = _nivelSelecionado;
+
+        Chips.Clear();
+        Chips.Add(new ChipFiltro("Todos", ValorTodos, selecionadoAtual == ValorTodos));
+
+        foreach (var nivel in _todosModelos.Select(m => m.Nivel).Distinct().OrderBy(n => (int)n))
+        {
+            var valor = nivel.ToString();
+            Chips.Add(new ChipFiltro(NivelLimpo(nivel), valor, selecionadoAtual == valor));
+        }
+
+        if (!Chips.Any(c => c.EhSelecionado))
+        {
+            _nivelSelecionado = ValorTodos;
+            Chips[0].EhSelecionado = true;
+        }
+    }
+
+    [RelayCommand]
+    private void SelecionarNivel(ChipFiltro? chip)
+    {
+        if (chip is null)
+            return;
+
+        foreach (var c in Chips)
+            c.EhSelecionado = false;
+
+        chip.EhSelecionado = true;
+        _nivelSelecionado = chip.Valor;
+
+        AplicarFiltro();
+    }
+
+    private void AplicarFiltro()
     {
         Itens.Clear();
 
-        if (!agruparPorNivel)
+        if (!_agruparPorNivel)
         {
-            foreach (var modelo in modelosSemAgrupar)
-                Itens.Add(modelo);
+            foreach (var modelo in _todosModelos.OrderBy(m => m.FrequenciaSemanal))
+                Itens.Add(new ModeloCardItem(modelo));
+
             return;
         }
 
-        foreach (var grupo in _grupos)
-        {
-            Itens.Add(grupo);
+        IEnumerable<ModeloTreino> baseList = _todosModelos;
+        if (_nivelSelecionado != ValorTodos)
+            baseList = baseList.Where(m => m.Nivel.ToString() == _nivelSelecionado);
 
-            if (grupo.Expandido)
-            {
-                foreach (var modelo in grupo.Modelos)
-                    Itens.Add(modelo);
-            }
+        foreach (var grupo in baseList.GroupBy(m => m.Nivel).OrderBy(g => (int)g.Key))
+        {
+            var modelos = grupo.OrderBy(m => m.FrequenciaSemanal).ToList();
+            Itens.Add(new SectionHeaderItem(NivelLimpo(grupo.Key), modelos.Count));
+
+            foreach (var modelo in modelos)
+                Itens.Add(new ModeloCardItem(modelo));
         }
     }
 
-    /// <summary>Expande ou recolhe um grupo de nível, atualizando a lista exibida.</summary>
-    public void AlternarGrupo(NivelHeaderItem grupo)
+    private static string NivelLimpo(NivelTreino nivel) => nivel switch
     {
-        grupo.Expandido = !grupo.Expandido;
-
-        // Reconstrói a lista achatada preservando o estado atual de cada grupo.
-        var todosOsModelos = _grupos.SelectMany(g => g.Modelos).ToList();
-        AtualizarItensExibidos(todosOsModelos, agruparPorNivel: true);
-    }
+        NivelTreino.Iniciante => "Iniciante",
+        NivelTreino.Intermediario => "Intermediário",
+        NivelTreino.Avancado => "Avançado",
+        _ => nivel.ToString()
+    };
 
     public async Task SelecionarModeloAsync(ModeloTreino modelo)
     {
@@ -145,4 +210,3 @@ public partial class EscolherModeloViewModel : ObservableObject
             $"{nameof(Views.ModeloTreinoDetalhePage)}?ModeloId={modelo.Id}");
     }
 }
-
