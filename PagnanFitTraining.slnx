@@ -2,4 +2,5 @@
   <Project Path="PagnanFitTraining.Core/PagnanFitTraining.Core.csproj" />
   <Project Path="PagnanFitTraining.Data/PagnanFitTraining.Data.csproj" />
   <Project Path="PagnanFitTraining.Maui/PagnanFitTraining.Maui.csproj" />
+  <Project Path="PagnanFitTraining.Tests/PagnanFitTraining.Tests.csproj" />
 </Solution>
