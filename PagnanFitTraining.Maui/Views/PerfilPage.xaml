@@ -104,7 +104,7 @@
             </Border>
 
             <VerticalStackLayout Spacing="8">
-                <Label Text="Gênero (opcional)" FontSize="13" TextColor="{StaticResource MutedText}" />
+                <Label Text="Gênero" FontSize="13" TextColor="{StaticResource MutedText}" />
                 <HorizontalStackLayout Spacing="16"
                                        RadioButtonGroup.GroupName="Genero"
                                        RadioButtonGroup.SelectedValue="{Binding GeneroSelecionado}">
